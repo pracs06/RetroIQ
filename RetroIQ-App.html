@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>RetroIQ v0.2 — Sprint Retrospective Platform</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --vm:#E4003B;--vmd:#B5002E;--nation:#002169;--nmid:#0A4DA6;--nlight:#E8F0FB;
+  --bg:#F4F3F8;--surface:#fff;--s2:#F8F7FC;--border:#E2DFEF;
+  --text:#1A0A3B;--muted:#7B7499;--subtle:#B8B2D0;
+  --r:10px;--rl:14px;--rxl:18px;
+  font-family:'Inter',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+
+/* ══ LOGIN ══ */
+#ls{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#1A0A3B 0%,#002169 55%,#3C3489 100%);display:flex;align-items:center;justify-content:center;padding:16px}
+.lbox{background:#fff;border-radius:22px;padding:28px 32px;width:420px;max-width:100%;box-shadow:0 28px 70px rgba(0,0,0,.4)}
+.llg{display:flex;align-items:center;gap:10px;margin-bottom:18px;justify-content:center}
+.lm{width:36px;height:36px;border-radius:9px;background:var(--vm);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff}
+.lt{font-size:18px;font-weight:800;color:var(--text)}
+.lv{font-size:10px;color:var(--vm);font-weight:700;background:#FFF0F3;padding:2px 7px;border-radius:20px}
+.sso-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.ssob{padding:9px;border-radius:var(--r);border:none;cursor:pointer;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;transition:opacity .15s}
+.svm{background:var(--vm);color:#fff}.svm:hover{opacity:.88}
+.snat{background:var(--nation);color:#fff}.snat:hover{opacity:.88}
+.sg{background:#fff;color:#374151;border:1px solid #E5E7EB}.sg:hover{background:#F9FAFB}
+.sms{background:#0078D4;color:#fff}.sms:hover{opacity:.88}
+.sdiv{display:flex;align-items:center;gap:8px;margin:10px 0}
+.sdiv::before,.sdiv::after{content:'';flex:1;height:1px;background:var(--border)}
+.sdiv span{font-size:10px;color:var(--muted)}
+.lf{width:100%;padding:8px 11px;border:1.5px solid var(--border);border-radius:var(--r);font-size:12px;font-family:inherit;color:var(--text);outline:none;margin-bottom:7px}
+.lf:focus{border-color:var(--nmid)}
+.rgrd{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:11px}
+.rb{padding:7px 4px;border:1.5px solid var(--border);border-radius:var(--r);font-size:10px;font-weight:700;cursor:pointer;background:#fff;color:var(--muted);text-align:center;transition:all .15s}
+.rb:hover{border-color:var(--nmid);color:var(--nation)}
+.rb.sel{border-color:var(--nation);background:var(--nlight);color:var(--nation)}
+.rb.sel-sm{border-color:var(--vm);background:#FFF0F3;color:var(--vm)}
+.lbtn{width:100%;padding:10px;background:var(--nation);color:#fff;border:none;border-radius:var(--r);font-size:13px;font-weight:700;cursor:pointer;transition:opacity .15s;display:flex;align-items:center;justify-content:center;gap:6px}
+.lbtn:hover{opacity:.88}
+/* ── new auth ── */
+.auth-view{display:none}.auth-view.active{display:block}
+.auth-logo{display:flex;align-items:center;gap:9px;margin-bottom:22px}
+.auth-logo-icon{width:38px;height:38px;border-radius:9px;background:#0A4DA6;display:flex;align-items:center;justify-content:center}
+.auth-logo-name{font-size:15px;font-weight:800;color:#1A1A2E}
+.auth-logo-sub{font-size:10px;color:#6B7280;font-weight:500;margin-top:1px}
+.auth-h1{font-size:22px;font-weight:800;color:#fff;margin-bottom:4px}
+.auth-sub{font-size:12px;color:rgba(255,255,255,.55);margin-bottom:22px}
+.auth-label{font-size:12px;font-weight:600;color:rgba(255,255,255,.8);margin-bottom:5px;display:block}
+.auth-input{width:100%;padding:10px 13px;border:1.5px solid rgba(255,255,255,.18);border-radius:50px;font-size:12px;font-family:inherit;color:#fff;outline:none;background:rgba(255,255,255,.09);transition:border-color .15s;margin-bottom:12px}
+.auth-input::placeholder{color:rgba(255,255,255,.35)}
+.auth-input:focus{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.13)}
+.auth-pw-wrap{position:relative;margin-bottom:12px}
+.auth-pw-wrap .auth-input{margin-bottom:0;padding-right:42px}
+.auth-pw-eye{position:absolute;right:14px;top:50%;transform:translateY(-50%);border:none;background:none;cursor:pointer;color:rgba(255,255,255,.45);font-size:14px;padding:0}
+.auth-select{width:100%;padding:10px 13px;border:1.5px solid rgba(255,255,255,.18);border-radius:50px;font-size:12px;font-family:inherit;color:#fff;outline:none;background:rgba(255,255,255,.09);cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.5)' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;margin-bottom:14px}
+.auth-select option{background:#1A0A3B;color:#fff}
+.auth-btn{width:100%;padding:11px;background:#E4003B;color:#fff;border:none;border-radius:50px;font-size:13px;font-weight:700;cursor:pointer;transition:opacity .15s;margin-top:2px}
+.auth-btn:hover{opacity:.88}
+.auth-btn:disabled{opacity:.45;cursor:default}
+.auth-link{color:#FF6B9D;font-weight:700;cursor:pointer;background:none;border:none;font-size:inherit;font-family:inherit;padding:0}
+.auth-link:hover{text-decoration:underline}
+.auth-sso-btn{width:100%;padding:10px;border:1.5px solid rgba(255,255,255,.18);border-radius:50px;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:rgba(255,255,255,.09);color:#fff;transition:background .15s;margin-bottom:12px}
+.auth-sso-btn:hover{background:rgba(255,255,255,.15)}
+.auth-err{font-size:11px;color:#FCA5A5;margin-bottom:8px;padding:7px 10px;background:rgba(220,38,38,.2);border-radius:7px;border:1px solid rgba(220,38,38,.4);display:none}
+.auth-err.show{display:block}
+.auth-ok{font-size:11px;color:#86EFAC;margin-bottom:8px;padding:7px 10px;background:rgba(22,163,74,.2);border-radius:7px;border:1px solid rgba(22,163,74,.4);display:none}
+.auth-ok.show{display:block}
+.auth-footer{font-size:11px;color:rgba(255,255,255,.45);text-align:center;margin-top:14px}
+
+/* ══ APP ══ */
+#app{display:none;flex-direction:column;height:100vh}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 14px;height:50px;background:linear-gradient(135deg,#1A0A3B 0%,#002169 55%,#3C3489 100%);border-bottom:2px solid var(--vm);position:sticky;top:0;z-index:300;flex-shrink:0}
+.tbl{display:flex;align-items:center;gap:9px}
+.lgm{width:29px;height:29px;border-radius:7px;background:var(--vm);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0}
+.lgn{font-size:13px;font-weight:800;color:#fff}
+.lgs{font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.05em}
+.tdv{width:1px;height:20px;background:rgba(255,255,255,.17);flex-shrink:0}
+.tbr{display:flex;align-items:center;gap:6px}
+.bpl{font-size:10px;padding:3px 8px;border-radius:20px;font-weight:700;display:flex;align-items:center;gap:3px}
+.pvm{background:var(--vm);color:#fff}.pnat{background:var(--nmid);color:#fff}
+.upill{display:flex;align-items:center;gap:5px;padding:3px 9px;background:rgba(255,255,255,.11);border-radius:20px;border:1px solid rgba(255,255,255,.17)}
+.unm{font-size:11px;font-weight:600;color:#fff}
+.rtag{font-size:9px;padding:1px 6px;border-radius:10px;font-weight:700;color:#fff}
+.rt-sm{background:var(--vm)}.rt-qa{background:#7C3AED}.rt-dev{background:#0891B2}
+.rt-cloud{background:#059669}.rt-po{background:#D97706}.rt-ba{background:#374151}
+.sbg{font-size:11px;padding:3px 9px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.17);border-radius:20px;color:#fff;font-weight:600}
+.toptabs{display:flex;background:rgba(255,255,255,.09);border-radius:20px;padding:2px}
+.ttab{padding:3px 12px;border-radius:18px;font-size:11px;font-weight:600;color:rgba(255,255,255,.55);cursor:pointer;border:none;background:transparent;transition:all .15s}
+.ttab.active{background:#fff;color:var(--text)}
+
+/* ══ LAYOUT ══ */
+.app-layout{display:flex;flex:1;overflow:hidden}
+.left-panel{width:195px;flex-shrink:0;background:#1A0A3B;display:flex;flex-direction:column;overflow-y:auto;border-right:1px solid rgba(255,255,255,.07)}
+.pl{font-size:9px;color:rgba(255,255,255,.28);text-transform:uppercase;letter-spacing:.09em;padding:11px 12px 4px;font-weight:700}
+.si{display:flex;align-items:center;gap:8px;padding:7px 11px;cursor:pointer;transition:background .15s;border-left:3px solid transparent;position:relative}
+.si:hover{background:rgba(255,255,255,.07)}
+.si.active{background:rgba(228,0,59,.2);border-left-color:var(--vm)}
+.shdot{width:26px;height:26px;border-radius:7px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px}
+.sn{font-size:11px;font-weight:700;color:#fff}
+.sh{font-size:9px;color:rgba(255,255,255,.38);margin-top:1px}
+.sv{font-size:9px;color:rgba(255,255,255,.26);margin-top:1px}
+.sdot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.sd-a{background:#4ADE80}.sd-d{background:rgba(255,255,255,.18)}.sd-u{background:#F5A623}
+.panel-add{margin:8px 11px;padding:7px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.16);border-radius:var(--r);color:rgba(255,255,255,.4);font-size:10px;font-weight:600;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center;gap:5px}
+.panel-add:hover{background:rgba(255,255,255,.11)}
+.pfoot{padding:11px 12px;border-top:1px solid rgba(255,255,255,.07);margin-top:auto;font-size:10px;color:rgba(255,255,255,.2);line-height:1.5}
+.azure-badge{margin:8px 11px 0;padding:6px 8px;background:rgba(0,120,212,.25);border:1px solid rgba(0,120,212,.4);border-radius:7px;font-size:9px;color:rgba(255,255,255,.65);display:flex;align-items:center;gap:5px}
+
+/* ══ MAIN ══ */
+.main-content{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.tab-nav{display:flex;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto;flex-shrink:0;scrollbar-width:none}
+.tab-nav::-webkit-scrollbar{display:none}
+.tb{padding:9px 11px;font-size:11px;font-weight:600;border:none;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:2.5px solid transparent;display:flex;align-items:center;gap:4px;transition:all .15s}
+.tb:hover:not(.active){color:var(--text);background:var(--s2)}
+.tb.active{color:var(--vm);border-bottom-color:var(--vm)}
+.tb.done .ts{background:#16a34a;color:#fff;border-color:#16a34a}
+.ts{width:15px;height:15px;border-radius:50%;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;background:var(--s2);border:1px solid var(--border);color:var(--muted);flex-shrink:0}
+.tb.active .ts{background:var(--vm);color:#fff;border-color:var(--vm)}
+.ca{flex:1;overflow-y:auto;padding:16px 18px}
+
+/* ══ COMPONENTS ══ */
+.hbanner{border-radius:var(--rxl);padding:14px 18px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;flex-wrap:wrap;gap:10px}
+.hl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.7;margin-bottom:2px}
+.ht{font-size:16px;font-weight:800;letter-spacing:-.3px;margin-bottom:2px}
+.hs{font-size:11px;opacity:.65}
+.hbig{font-size:38px;line-height:1}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:7px;margin-bottom:13px}
+.mc{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:9px;text-align:center}
+.ml{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.mv{font-size:17px;font-weight:800}
+.md{font-size:10px;margin-top:2px}
+.dg{color:#16a34a}.dw{color:#d97706}.db{color:#dc2626}.dm{color:var(--muted)}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--rl);padding:12px 14px;margin-bottom:10px}
+.ct{font-size:12px;font-weight:700;margin-bottom:7px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ct i{font-size:13px;color:var(--vm)}
+.dt{width:100%;border-collapse:collapse;font-size:11px}
+.dt th{text-align:left;padding:6px 7px;font-size:9px;color:var(--muted);border-bottom:1px solid var(--border);text-transform:uppercase;font-weight:700}
+.dt td{padding:6px 7px;border-bottom:1px solid #F0EEF8;vertical-align:middle}
+.dt tr:last-child td{border-bottom:none}
+.chip{font-size:9px;padding:2px 7px;border-radius:20px;font-weight:700}
+.chip-done{background:#DCFCE7;color:#166534}.chip-carried{background:#FEF3C7;color:#92400E}
+.chip-blocked{background:#FEE2E2;color:#991B1B}.chip-partial{background:#EDE9FE;color:#4C1D95}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:var(--r);font-size:11px;font-weight:700;border:none;cursor:pointer;transition:all .15s}
+.btn-vm{background:var(--vm);color:#fff}.btn-vm:hover{background:var(--vmd)}
+.btn-vm:disabled{opacity:.4;cursor:default}
+.btn-nat{background:var(--nation);color:#fff}.btn-nat:hover{background:#001550}
+.btn-sec{background:#fff;color:var(--text);border:1px solid var(--border)}.btn-sec:hover{background:var(--s2)}
+.btn-ok{background:#16a34a;color:#fff}.btn-ok:hover{background:#15803d}
+.btn-gh{background:transparent;color:var(--muted);border:1px solid var(--border)}.btn-gh:hover{background:var(--s2)}
+.ib{display:flex;align-items:center;gap:7px;padding:8px 11px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:var(--r);margin-bottom:11px}
+.ib i{color:var(--nmid);font-size:13px;flex-shrink:0}
+.ibt{font-size:11px;color:#1E40AF;font-weight:600}
+.ib-ai{background:#F5F0FF;border-color:#C4B5FD}
+.ib-ai i{color:#7C3AED}
+.ib-ai .ibt{color:#4C1D95}
+.divider{height:1px;background:var(--border);margin:12px 0}
+.st{font-size:13px;font-weight:700;margin-bottom:3px}
+.ss{font-size:11px;color:var(--muted);margin-bottom:11px}
+.tab-in{animation:fu .2s ease}
+@keyframes fu{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.pf-nav{display:flex;align-items:center;justify-content:space-between;padding:11px 0;margin-top:7px;border-top:1px solid var(--border)}
+.vrow{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.vl{font-size:10px;color:var(--muted);width:28px}
+.vt{flex:1;height:6px;background:var(--s2);border-radius:3px;overflow:hidden}
+.vf{height:100%;border-radius:3px}
+.vv{font-size:10px;font-weight:700;width:20px;text-align:right}
+.dots{display:inline-flex;gap:4px;align-items:center}
+.dots span{width:4px;height:4px;border-radius:50%;background:#C4B5FD;animation:dp 1.2s ease-in-out infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes dp{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+
+/* ══ QUIZ ══ */
+.rcode{font-size:38px;font-weight:800;letter-spacing:8px;color:var(--nation);background:var(--nlight);border-radius:var(--rxl);padding:14px 22px;display:inline-block;border:2px dashed var(--nmid);margin:10px 0}
+.pchip{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;border:1.5px solid var(--border);background:#fff}
+.pav{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;flex-shrink:0}
+.qtimer{width:40px;height:40px;border-radius:50%;border:3px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.qtimer.urg{border-color:var(--vm)!important;color:var(--vm)!important;animation:pls .5s ease infinite alternate}
+@keyframes pls{from{transform:scale(1)}to{transform:scale(1.07)}}
+.qcard{background:#fff;border:1px solid var(--border);border-radius:var(--rxl);padding:18px;text-align:center;margin-bottom:11px}
+.qqt{font-size:13px;font-weight:700;margin-bottom:13px;line-height:1.45}
+.qog{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-width:440px;margin:0 auto}
+.qo{padding:9px 11px;border:2px solid var(--border);border-radius:var(--r);font-size:11px;font-weight:600;cursor:pointer;background:#fff;color:var(--text);transition:all .15s;text-align:left;display:flex;align-items:center;gap:5px}
+.qo:hover:not(:disabled){border-color:var(--nmid);background:var(--nlight)}
+.qo.correct{border-color:#16a34a!important;background:#DCFCE7!important;color:#166534!important}
+.qo.wrong{border-color:#dc2626!important;background:#FEE2E2!important;color:#991B1B!important}
+.qo.pend{border-color:#d97706;background:#FEF3C7;color:#92400E}
+.olet{width:17px;height:17px;border-radius:50%;background:var(--s2);font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sbubs{display:flex;gap:4px;flex-wrap:wrap}
+.sb{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;border:1.5px solid var(--border)}
+.sbc{background:#DCFCE7;border-color:#16a34a;color:#166534}.sbw{background:#FEE2E2;border-color:#dc2626;color:#991B1B}.sbp{background:var(--s2);color:var(--muted)}
+.lbwrap{max-width:460px;margin:0 auto}
+.lbpod{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin-bottom:14px}
+.lbpl{display:flex;flex-direction:column;align-items:center;gap:3px}
+.lbp1{order:2}.lbp2{order:1}.lbp3{order:3}
+.lbav{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.14)}
+.lbav1{width:52px!important;height:52px!important;font-size:16px!important}
+.lbar{border-radius:8px 8px 0 0;width:68px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800}
+.lb1{height:74px;background:linear-gradient(180deg,#F5A623,#E8950A)}
+.lb2{height:54px;background:linear-gradient(180deg,#94A3B8,#64748B)}
+.lb3{height:40px;background:linear-gradient(180deg,#CD7C2F,#A0622A)}
+.lbrow{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fff;border:1px solid var(--border);border-radius:var(--r);margin-bottom:3px}
+
+/* ══ MIRO BOARD ══ */
+#miro-board{position:relative;width:100%;height:470px;background:radial-gradient(circle,#E2DFEF 1px,transparent 1px) var(--bg);background-size:24px 24px;border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;cursor:default;user-select:none}
+.mcollabel{position:absolute;top:7px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;pointer-events:none;padding:3px 9px;border-radius:20px}
+.mcolline{position:absolute;top:0;bottom:0;width:1px;background:rgba(0,0,0,.08);pointer-events:none}
+.msticky{position:absolute;width:128px;min-height:72px;border-radius:4px;padding:8px;font-size:11px;line-height:1.44;box-shadow:2px 3px 8px rgba(0,0,0,.11);cursor:grab;display:flex;flex-direction:column}
+.msticky:hover{box-shadow:3px 5px 14px rgba(0,0,0,.17)}
+.msticky.dragging{cursor:grabbing;box-shadow:6px 10px 22px rgba(0,0,0,.23);z-index:1000;transform:rotate(1.5deg)}
+.ms-text{flex:1;font-size:11px;line-height:1.44;color:#1A1A1A;word-break:break-word;pointer-events:none}
+.ms-auth{font-size:9px;color:rgba(0,0,0,.4);margin-top:4px;font-style:italic;pointer-events:none}
+.ms-del{position:absolute;top:3px;right:4px;font-size:12px;color:rgba(0,0,0,.28);cursor:pointer;line-height:1;display:none;background:none;border:none;font-weight:700}
+.msticky:hover .ms-del{display:block}
+.sy{background:#FFF9C4}.sp{background:#FCE4EC}.sb2{background:#E3F2FD}
+.sg{background:#E8F5E9}.so{background:#FFF3E0}.sla{background:#F3E8FF}
+.sai{background:#EFF6FF!important;border-left:3px solid #0A4DA6!important}
+.mtb{display:flex;align-items:center;gap:6px;padding:8px 11px;background:#fff;border:1px solid var(--border);border-radius:var(--rl);margin-bottom:8px;flex-wrap:wrap}
+.mcbtn{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;cursor:pointer;border:1.5px solid;transition:all .15s}
+.csw{width:18px;height:18px;border-radius:50%;cursor:pointer;border:2.5px solid transparent;flex-shrink:0}
+.csw.active{border-color:#1A1A1A}
+.mib{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:var(--r);background:var(--nation);color:#fff;border:none;cursor:pointer;font-size:11px;font-weight:700}
+.mib:hover{opacity:.88}
+.mibox{position:absolute;z-index:500;background:#fff;border-radius:var(--r);padding:9px;box-shadow:0 8px 24px rgba(0,0,0,.17);border:1px solid var(--border);width:165px}
+.mitxt{width:100%;border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:11px;font-family:inherit;color:var(--text);outline:none;resize:none;margin-bottom:6px}
+
+/* ══ COMMITMENTS / ACTIONS ══ */
+.crow{display:flex;align-items:flex-start;gap:7px;padding:8px 11px;background:#fff;border:1px solid var(--border);border-radius:var(--r);margin-bottom:5px}
+.ci{width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-size:9px}
+.ci-d{background:#DCFCE7;color:#166534}.ci-m{background:#FEE2E2;color:#991B1B}.ci-r{background:#FEF3C7;color:#92400E}
+.rollbtn{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:20px;background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;font-size:9px;font-weight:700;cursor:pointer;white-space:nowrap}
+.rollbtn:hover{background:#FDE68A}
+.arow{display:flex;align-items:flex-start;gap:7px;padding:8px 0;border-bottom:1px solid #F0EEF8}
+.arow:last-child{border-bottom:none}
+.ach{width:17px;height:17px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;margin-top:2px}
+.ach.chk{background:#16a34a;border-color:#16a34a}
+.ach.chk i{color:#fff;font-size:9px}
+.at{font-size:12px;color:var(--text)}.at.done{text-decoration:line-through;color:var(--muted)}
+.osel{font-size:10px;padding:2px 6px;border-radius:20px;background:var(--s2);color:var(--text);border:1px solid var(--border);font-family:inherit;cursor:pointer;font-weight:600}
+
+/* ══ GOALS POLL ══ */
+.gc{border:2px solid var(--nmid);border-radius:var(--rl);padding:12px 14px;background:var(--nlight);margin-bottom:10px}
+.prow{display:flex;align-items:center;gap:8px;padding:8px 11px;background:#fff;border:1.5px solid var(--border);border-radius:var(--r);margin-bottom:5px;cursor:pointer;transition:all .15s;max-width:440px}
+.prow:hover{border-color:var(--nmid);background:var(--nlight)}
+.pbar{width:72px;display:flex;align-items:center;gap:3px}
+.pbt{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.pbf{height:100%;border-radius:3px}
+.ppct{font-size:10px;font-weight:700;width:22px;text-align:right}
+
+/* ══ RETRO BOARD EXTRAS ══ */
+.mood-grid{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.mood-btn{width:58px;height:58px;border-radius:var(--rl);border:2px solid var(--border);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;font-size:22px}
+.mood-btn:hover{border-color:var(--nmid);transform:scale(1.07)}
+.mood-btn.selected{border-color:var(--vm);background:#FFF0F3;transform:scale(1.1)}
+.mood-lbl{font-size:9px;color:var(--muted);margin-top:2px;font-weight:600}
+.radar-wrap{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.rslider-row{margin-bottom:9px}
+.rsl{font-size:11px;font-weight:600;color:var(--text);margin-bottom:3px;display:flex;justify-content:space-between}
+.rsl-val{font-weight:800;color:var(--vm)}
+input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:3px;background:var(--border);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--vm);cursor:pointer}
+.confession-card{background:#1A0A3B;border-radius:var(--rl);padding:12px;margin-bottom:7px}
+.confession-text{font-size:11px;color:#E0E0F0;line-height:1.55}
+.confession-badge{font-size:9px;padding:2px 7px;border-radius:20px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.5);font-weight:600;margin-top:5px;display:inline-block}
+.confession-theme{font-size:9px;padding:2px 7px;border-radius:20px;background:var(--vm);color:#fff;font-weight:700;display:inline-block;margin-left:5px}
+.qw-card{background:#fff;border:1px solid var(--border);border-radius:var(--rl);padding:11px;margin-bottom:7px;display:flex;align-items:flex-start;gap:9px}
+.qw-votes{display:flex;flex-direction:column;align-items:center;min-width:34px}
+.qw-count{font-size:15px;font-weight:800;color:var(--text)}
+.qw-vote-btn{font-size:10px;padding:2px 7px;border-radius:20px;background:#FFF0F3;color:var(--vm);border:1px solid #FFCCD5;cursor:pointer;font-weight:700;margin-top:2px;white-space:nowrap}
+.qw-vote-btn.voted,.qw-vote-btn:hover{background:var(--vm);color:#fff}
+.star-vote-card{background:#fff;border:1px solid var(--border);border-radius:var(--rl);padding:11px;margin-bottom:7px;display:flex;align-items:flex-start;gap:9px}
+.starcard{background:linear-gradient(135deg,#1A0A3B,#002169);border-radius:var(--rxl);padding:18px;text-align:center;color:#fff;position:relative;overflow:hidden;margin-bottom:13px}
+.sparkle{position:absolute;opacity:.14;font-size:18px}
+.shcard{background:#fff;border:1px solid var(--border);border-radius:var(--rl);padding:11px;margin-bottom:7px;display:flex;align-items:flex-start;gap:8px}
+.sav{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+
+/* ══ AI INSIGHT ══ */
+.ai-insight-box{background:linear-gradient(135deg,#F5F0FF,#EDE9FE);border:1.5px solid #C4B5FD;border-radius:var(--rl);padding:14px;margin-bottom:12px}
+.ai-insight-hdr{display:flex;align-items:center;gap:7px;margin-bottom:10px}
+.ai-tag{font-size:9px;padding:2px 8px;border-radius:20px;background:#7C3AED;color:#fff;font-weight:700}
+.ai-question{background:#fff;border-radius:var(--r);padding:9px 11px;margin-bottom:6px;font-size:11px;color:var(--text);border-left:3px solid #7C3AED;line-height:1.5}
+
+/* ══ TREND DASHBOARD ══ */
+.trend-chart{background:#fff;border:1px solid var(--border);border-radius:var(--rl);padding:13px;margin-bottom:11px}
+.tbar-row{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.tbar-lbl{font-size:10px;color:var(--muted);width:32px;text-align:right;flex-shrink:0}
+.tbar-track{flex:1;height:22px;background:var(--s2);border-radius:5px;overflow:hidden;position:relative}
+.tbar-fill{height:100%;border-radius:5px;display:flex;align-items:center;justify-content:flex-end;padding-right:7px}
+.tbar-val{font-size:10px;font-weight:700;color:#fff}
+.health-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.health-lbl{font-size:11px;color:var(--text);width:110px;flex-shrink:0}
+.health-bar{flex:1;height:8px;background:var(--s2);border-radius:4px;overflow:hidden}
+.health-fill{height:100%;border-radius:4px;transition:width .6s ease}
+.health-pct{font-size:10px;font-weight:700;width:28px;text-align:right;color:var(--muted)}
+.sprint-compare{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:12px}
+.sc-card{background:#fff;border:1px solid var(--border);border-radius:var(--rl);padding:12px}
+.sc-sprint{font-size:11px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.retro-hist-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #F0EEF8}
+.retro-hist-row:last-child{border-bottom:none}
+.rh-sprint{font-size:11px;font-weight:700;width:60px;flex-shrink:0}
+.rh-pct{font-size:11px;font-weight:800;width:38px;text-align:right;flex-shrink:0}
+.rh-bar{flex:1;height:7px;background:var(--s2);border-radius:3px;overflow:hidden}
+.rh-fill{height:100%;border-radius:3px}
+.rh-label{font-size:10px;color:var(--muted);width:120px;flex-shrink:0}
+
+/* ══ CONFLUENCE EXPORT ══ */
+.conf-preview{background:#fff;border:1.5px solid var(--border);border-radius:var(--rl);padding:16px;font-family:'Inter',sans-serif;margin-bottom:11px}
+.conf-h1{font-size:17px;font-weight:800;color:var(--text);margin-bottom:3px;padding-bottom:6px;border-bottom:2px solid var(--vm)}
+.conf-h2{font-size:13px;font-weight:700;color:var(--nation);margin:12px 0 5px}
+.conf-p{font-size:11px;color:#444;line-height:1.6;margin-bottom:6px}
+.conf-tag{font-size:9px;padding:2px 8px;border-radius:20px;background:var(--nlight);color:var(--nation);font-weight:700;margin-right:4px}
+
+/* ══ WIZARD ══ */
+.wov{position:fixed;inset:0;z-index:8000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.wbox{background:#fff;border-radius:22px;width:620px;max-width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 28px 70px rgba(0,0,0,.3)}
+.whdr{background:linear-gradient(135deg,#1A0A3B,#002169);border-radius:22px 22px 0 0;padding:16px 20px}
+.wt{font-size:16px;font-weight:800;color:#fff;margin-bottom:2px}
+.ws-sub{font-size:11px;color:rgba(255,255,255,.5)}
+.wsteps{display:flex;background:#fff;border-bottom:1px solid var(--border);padding:0 20px;position:sticky;top:0;z-index:10;overflow-x:auto}
+.wst{padding:9px 11px;font-size:11px;font-weight:600;border:none;background:transparent;color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap}
+.wst.active{color:var(--vm);border-bottom-color:var(--vm)}
+.wst.wdone{color:#16a34a}
+.wbody{padding:18px 20px}
+.wfield{margin-bottom:11px}
+.wlbl{font-size:10px;font-weight:700;color:var(--text);margin-bottom:4px;display:block;text-transform:uppercase;letter-spacing:.05em}
+.wi{width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:var(--r);font-size:12px;font-family:inherit;color:var(--text);outline:none}
+.wi:focus{border-color:var(--nmid)}
+.wr2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hpicker{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:5px}
+.hpick{padding:6px 3px;border:2px solid var(--border);border-radius:var(--r);text-align:center;cursor:pointer;transition:all .15s}
+.hpick:hover{border-color:var(--nmid)}
+.hpick.active{border-color:var(--vm);background:#FFF0F3}
+.hpe{font-size:17px;display:block;margin-bottom:2px}
+.hpn{font-size:8px;color:var(--muted);font-weight:600}
+.mchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.mchip{display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;background:var(--s2);border:1px solid var(--border);font-size:11px;font-weight:600}
+.mchip button{border:none;background:none;cursor:pointer;color:var(--muted);font-size:11px;line-height:1;padding:0}
+.wfooter{padding:13px 20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:0 0 22px 22px;position:sticky;bottom:0}
+
+/* ══ ABOUT PAGE ══ */
+.about-hero{background:linear-gradient(135deg,#1A0A3B 0%,#002169 55%,#3C3489 100%);border-radius:var(--rxl);padding:24px 28px;color:#fff;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.about-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;background:rgba(255,255,255,.12);border-radius:20px;border:1px solid rgba(255,255,255,.2);font-size:10px;font-weight:600;margin-right:4px;margin-bottom:3px}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.feat-card{background:#fff;border:1px solid var(--border);border-radius:var(--rl);padding:13px;transition:box-shadow .15s}
+.feat-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.feat-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:8px}
+.feat-title{font-size:12px;font-weight:700;margin-bottom:4px;color:var(--text)}
+.feat-desc{font-size:11px;color:var(--muted);line-height:1.6}
+.how-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #F0EEF8}
+.how-row:last-child{border-bottom:none}
+.how-num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;flex-shrink:0}
+
+/* ══ MOBILE ══ */
+@media(max-width:640px){
+  .left-panel{display:none}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .mgrid{grid-template-columns:repeat(3,1fr)}
+  .qog{grid-template-columns:1fr}
+  .wr2{grid-template-columns:1fr}
+  .sprint-compare{grid-template-columns:1fr}
+  .hpicker{grid-template-columns:repeat(3,1fr)}
+  .sso-grid{grid-template-columns:1fr}
+  .topbar .bpl{display:none}
+  .topbar .sbg{display:none}
+  #mob-nav{display:flex!important}
+  .ca{padding:12px 13px}
+  .items{grid-template-columns:1fr!important}
+}
+#mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;background:#fff;border-top:1px solid var(--border);padding:6px 8px;gap:2px}
+.mob-tab{flex:1;display:flex;flex-direction:column;align-items:center;padding:5px 2px;border:none;background:transparent;cursor:pointer;border-radius:8px;font-size:9px;font-weight:600;color:var(--muted)}
+.mob-tab.active{background:var(--s2);color:var(--vm)}
+.mob-tab i{font-size:16px;margin-bottom:2px}
+</style>
+</head>
+<body>
+
+<!-- ══ AUTH SCREEN ══ -->
+<div id="ls" style="position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#1A0A3B 0%,#2D0E6B 40%,#1A0A3B 100%);display:flex;align-items:center;justify-content:center;padding:16px">
+  <div style="background:rgba(255,255,255,.07);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:34px 36px;width:400px;max-width:100%;box-shadow:0 24px 60px rgba(0,0,0,.5)">
+
+    <!-- SIGN IN VIEW -->
+    <div id="auth-signin" class="auth-view active">
+      <div class="auth-logo">
+        <div class="auth-logo-icon" style="background:#E4003B;border-radius:10px;width:42px;height:42px">
+          <span style="font-size:13px;font-weight:900;color:#fff;letter-spacing:-.5px">RIQ</span>
+        </div>
+        <div><div class="auth-logo-name" style="font-size:22px;font-weight:900;color:#fff;letter-spacing:-.5px">RetroIQ</div><div class="auth-logo-sub" style="color:rgba(255,255,255,.55)">Quality Engineering Agent Hub</div></div>
+      </div>
+      <div class="auth-h1">Sign in</div>
+      <div class="auth-sub">Use your Cognizant credentials to continue.</div>
+      <div id="si-err" class="auth-err"></div>
+      <label class="auth-label">Email</label>
+      <input class="auth-input" id="si-email" type="email" placeholder="you@cognizant.com"/>
+      <label class="auth-label">Password</label>
+      <div class="auth-pw-wrap">
+        <input class="auth-input" id="si-pw" type="password" placeholder="••••••••••"/>
+        <button class="auth-pw-eye" onclick="togglePw('si-pw',this)" tabindex="-1"><i class="ti ti-eye"></i></button>
+      </div>
+      <div style="text-align:right;margin-bottom:14px;margin-top:-6px"><button class="auth-link" style="font-size:11px" onclick="showForgot()">Forgot password?</button></div>
+      <button class="auth-btn" onclick="doSignIn()">Sign in</button>
+      <div style="display:flex;align-items:center;gap:8px;margin:14px 0"><div style="flex:1;height:1px;background:#E5E7EB"></div><span style="font-size:11px;color:#9CA3AF">or</span><div style="flex:1;height:1px;background:#E5E7EB"></div></div>
+      <button class="auth-sso-btn" onclick="doCognizantSSO()">
+        <svg width="18" height="18" viewBox="0 0 40 40"><defs><linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0078D4"/><stop offset="100%" stop-color="#00BCF2"/></linearGradient></defs><polygon points="20,3 37,12 37,28 20,37 3,28 3,12" fill="url(#cg)"/><polygon points="20,10 30,15.5 30,26 20,31 10,26 10,15.5" fill="rgba(255,255,255,0.25)"/><circle cx="20" cy="20" r="5" fill="#fff"/></svg>
+        Sign in with Cognizant SSO
+      </button>
+      <div class="auth-footer">Don't have an account? <button class="auth-link" onclick="authShow('register')">Register</button></div>
+      <div style="font-size:10px;color:rgba(255,255,255,.3);text-align:center;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)">© 2026 Cognizant Technology Solutions. Internal use only.</div>
+    </div>
+
+    <!-- REGISTER VIEW -->
+    <div id="auth-register" class="auth-view">
+      <div class="auth-logo">
+        <div class="auth-logo-icon" style="background:#E4003B;border-radius:10px;width:42px;height:42px">
+          <span style="font-size:13px;font-weight:900;color:#fff;letter-spacing:-.5px">RIQ</span>
+        </div>
+        <div><div class="auth-logo-name" style="font-size:20px;font-weight:900;color:#fff;letter-spacing:-.5px">Create Account</div><div class="auth-logo-sub" style="color:rgba(255,255,255,.55)">Join Quality Engineering Agent Hub</div></div>
+      </div>
+      <div id="reg-err" class="auth-err"></div>
+      <div id="reg-ok" class="auth-ok"></div>
+      <label class="auth-label">Full Name <span style="color:#DC2626">*</span></label>
+      <input class="auth-input" id="reg-name" type="text" placeholder="Jane Smith"/>
+      <label class="auth-label">Email <span style="color:#DC2626">*</span></label>
+      <input class="auth-input" id="reg-email" type="email" placeholder="you@cognizant.com"/>
+      <label class="auth-label">Password <span style="color:#DC2626">*</span></label>
+      <div class="auth-pw-wrap">
+        <input class="auth-input" id="reg-pw" type="password" placeholder="Min. 8 characters"/>
+        <button class="auth-pw-eye" onclick="togglePw('reg-pw',this)" tabindex="-1"><i class="ti ti-eye"></i></button>
+      </div>
+      <label class="auth-label">Confirm Password <span style="color:#DC2626">*</span></label>
+      <div class="auth-pw-wrap">
+        <input class="auth-input" id="reg-pw2" type="password" placeholder="Re-enter password"/>
+        <button class="auth-pw-eye" onclick="togglePw('reg-pw2',this)" tabindex="-1"><i class="ti ti-eye"></i></button>
+      </div>
+      <label class="auth-label">Role <span style="color:#DC2626">*</span></label>
+      <select class="auth-select" id="reg-role">
+        <option value="">Select your role...</option>
+        <option value="SM">🎯 Scrum Master</option>
+        <option value="QA">🔍 QA Engineer</option>
+        <option value="DEV">💻 Developer</option>
+        <option value="CLOUD">☁️ Cloud Engineer</option>
+        <option value="PO">📋 Product Owner</option>
+        <option value="BA">📊 Business Analyst</option>
+      </select>
+      <button class="auth-btn" onclick="doRegister()">Request Access</button>
+      <div class="auth-footer" style="margin-top:10px">Already have an account? <button class="auth-link" onclick="authShow('signin')">Sign in</button></div>
+    </div>
+
+    <!-- ACCESS PENDING VIEW -->
+    <div id="auth-pending" class="auth-view">
+      <div style="text-align:center;padding:8px 0">
+        <div style="width:64px;height:64px;border-radius:50%;background:#FEF3C7;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:28px">⏳</div>
+        <div style="font-size:18px;font-weight:800;color:#1A1A2E;margin-bottom:6px">Access Request Pending</div>
+        <div style="font-size:12px;color:#6B7280;line-height:1.6;margin-bottom:18px">Your request has been sent to the Scrum Master for approval. You'll be able to sign in once your access is granted.</div>
+        <div id="pending-name-badge" style="display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:50px;margin-bottom:20px">
+          <div id="pending-avatar" style="width:28px;height:28px;border-radius:50%;background:#DBEAFE;color:#1E40AF;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800">?</div>
+          <div style="text-align:left"><div id="pending-uname" style="font-size:12px;font-weight:700;color:#1A1A2E">—</div><div id="pending-urole" style="font-size:10px;color:#6B7280">—</div></div>
+        </div>
+        <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:12px 14px;margin-bottom:20px;text-align:left">
+          <div style="font-size:11px;font-weight:700;color:#92400E;margin-bottom:4px;display:flex;align-items:center;gap:5px"><i class="ti ti-info-circle" style="font-size:12px"></i>What happens next?</div>
+          <div style="font-size:11px;color:#78350F;line-height:1.7">1. SM receives your request in Settings → Manage Access<br/>2. SM approves your account<br/>3. Sign in here and join the retro board</div>
+        </div>
+        <button class="auth-btn" onclick="authShow('signin')" style="margin-bottom:8px">← Back to Sign In</button>
+        <div style="font-size:11px;color:#9CA3AF">Already approved? <button class="auth-link" style="font-size:11px" onclick="authShow('signin')">Try signing in</button></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <div class="tbl">
+      <div class="lgm" style="background:#E4003B;border-radius:7px;font-size:11px;letter-spacing:-.3px;font-weight:900">RIQ</div>
+      <div><div class="lgn" style="font-size:14px;font-weight:900;letter-spacing:-.3px">RetroIQ</div></div>
+      <div class="tdv"></div>
+      <div><div id="team-name-top" style="font-size:12px;font-weight:700;color:#fff">⚡ Loading...</div></div>
+    </div>
+    <div class="tbr">
+      <div class="toptabs">
+        <button class="ttab" id="tt-about" onclick="showView('about')">ℹ️ About</button>
+        <button class="ttab" id="tt-trend" onclick="showView('trend')">📈 Trends</button>
+        <button class="ttab active" id="tt-board" onclick="showView('board')">⚡ Retro Board</button>
+        <button class="ttab" id="tt-settings" onclick="showView('settings')" style="display:none">⚙️ Settings</button>
+      </div>
+      <div class="bpl pnat" style="font-size:10px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2)"><i class="ti ti-users" style="font-size:10px"></i> <span id="team-name-pill">Team</span></div>
+      <div class="upill" style="cursor:pointer;position:relative" id="user-pill" onclick="toggleUserMenu()">
+        <div id="uav" style="width:20px;height:20px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;color:var(--nation)">?</div>
+        <span class="unm" id="uname">Guest</span>
+        <span class="rtag rt-qa" id="urole">QA</span>
+        <i class="ti ti-chevron-down" style="font-size:10px;color:rgba(255,255,255,.5)"></i>
+      </div>
+      <div id="user-menu" style="display:none;position:fixed;top:54px;right:14px;z-index:500;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.18);min-width:180px;overflow:hidden">
+        <div style="padding:10px 13px;border-bottom:1px solid var(--border)">
+          <div id="um-name" style="font-size:12px;font-weight:700;color:var(--text)">Guest</div>
+          <div id="um-role" style="font-size:10px;color:var(--muted)">—</div>
+        </div>
+        <div id="um-settings" style="display:none;padding:8px 13px;cursor:pointer;font-size:12px;color:var(--text);display:flex;align-items:center;gap:7px" onmouseenter="this.style.background='#F9FAFB'" onmouseleave="this.style.background=''" onclick="toggleUserMenu();showView('settings')"><i class="ti ti-settings" style="font-size:13px;color:var(--muted)"></i>Settings & Access</div>
+        <div style="padding:8px 13px;cursor:pointer;font-size:12px;color:#DC2626;display:flex;align-items:center;gap:7px" onmouseenter="this.style.background='#FEF2F2'" onmouseleave="this.style.background=''" onclick="doSignOut()"><i class="ti ti-logout" style="font-size:13px"></i>Sign out</div>
+      </div>
+      <div class="sbg" id="sprint-badge">Sprint 2.0</div>
+    </div>
+  </div>
+
+  <div id="about-view" style="display:none;flex:1;overflow-y:auto;padding:18px"><div class="about-page" id="about-content" style="max-width:860px;margin:0 auto"></div></div>
+  <div id="trend-view" style="display:none;flex:1;overflow-y:auto;padding:18px"><div style="max-width:860px;margin:0 auto" id="trend-content"></div></div>
+  <div id="settings-view" style="display:none;flex:1;overflow-y:auto;padding:18px"><div style="max-width:780px;margin:0 auto" id="settings-content"></div></div>
+
+  <div id="board-view" style="display:flex;flex:1;overflow:hidden">
+    <div class="left-panel">
+      <div class="pl">Sprints</div>
+      <div id="sprint-list"></div>
+      <div class="panel-add" onclick="openWizard(null)"><i class="ti ti-plus" style="font-size:11px"></i>New sprint setup</div>
+      <div class="azure-badge"><i class="ti ti-cloud" style="font-size:11px"></i>VM Azure · Cognizant</div>
+      <div class="pfoot">RetroIQ v0.2<br/>BlueBolt Hackathon 2025</div>
+    </div>
+    <div class="main-content">
+      <div class="tab-nav" id="tab-nav"></div>
+      <div class="ca" id="content-area"></div>
+    </div>
+  </div>
+  <div id="mob-nav"></div>
+</div>
+
+<div class="wov" id="wov" style="display:none" onclick="if(event.target===this)closeWizard()">
+  <div class="wbox" id="wbox"></div>
+</div>
+
+<script>
+/* ════════════════════════════════════
+   STUB DATA LAYER — configurable per sprint
+   Replaces all hardcoded values
+════════════════════════════════════ */
+const STUB_JIRA = {
+  16:{committed:38,delivered:38,stories:[{id:"DCE-1236",title:"API v2 auth layer",sp:8,status:"done",retests:1,days:4},{id:"DCE-1237",title:"OAuth token refresh",sp:5,status:"done",retests:0,days:3},{id:"DCE-1238",title:"Rate limiting middleware",sp:8,status:"done",retests:2,days:5},{id:"DCE-1239",title:"API docs generation",sp:5,status:"done",retests:0,days:2},{id:"DCE-1240",title:"Swagger integration",sp:8,status:"done",retests:1,days:4},{id:"DCE-1241",title:"Load test suite",sp:4,status:"done",retests:0,days:2}],defects:{total:11,critical:1,high:4,medium:4,low:2},zephyr:[{cycle:"API Regression",run:88,pass:82,fail:6},{cycle:"Auth SIT",run:42,pass:40,fail:2}]},
+  17:{committed:42,delivered:41,stories:[{id:"DCE-1280",title:"iOS biometric v1 enrolment",sp:13,status:"done",retests:2,days:6},{id:"DCE-1281",title:"Android biometric v1 enrolment",sp:10,status:"done",retests:1,days:5},{id:"DCE-1282",title:"Face ID integration",sp:8,status:"done",retests:0,days:3},{id:"DCE-1283",title:"Biometric fallback PIN",sp:5,status:"done",retests:1,days:3},{id:"DCE-1284",title:"Privacy consent screen",sp:5,status:"carried",retests:0,days:0}],defects:{total:14,critical:1,high:5,medium:5,low:3},zephyr:[{cycle:"iOS Biometric SIT",run:55,pass:50,fail:5},{cycle:"Android Biometric SIT",run:55,pass:54,fail:1}]},
+  18:{committed:39,delivered:36,stories:[{id:"DCE-1310",title:"KYC document upload",sp:8,status:"done",retests:2,days:5},{id:"DCE-1311",title:"Android SIT env setup",sp:5,status:"blocked",retests:0,days:0},{id:"DCE-1312",title:"KYC verification API",sp:8,status:"done",retests:1,days:4},{id:"DCE-1313",title:"Document OCR integration",sp:8,status:"done",retests:3,days:7},{id:"DCE-1314",title:"KYC status tracking",sp:5,status:"carried",retests:1,days:2},{id:"DCE-1315",title:"Fraud check hook",sp:5,status:"done",retests:0,days:3}],defects:{total:18,critical:2,high:6,medium:7,low:3},zephyr:[{cycle:"KYC Regression",run:66,pass:58,fail:8},{cycle:"Android SIT",run:30,pass:20,fail:10}]},
+  19:{committed:41,delivered:39,stories:[{id:"DCE-1330",title:"iOS biometric SIT fixes",sp:8,status:"done",retests:1,days:4},{id:"DCE-1331",title:"Regression suite update",sp:5,status:"done",retests:0,days:2},{id:"DCE-1332",title:"iOS 17 compatibility",sp:8,status:"done",retests:2,days:4},{id:"DCE-1333",title:"Biometric UX improvements",sp:8,status:"done",retests:0,days:3},{id:"DCE-1334",title:"Performance profiling",sp:5,status:"done",retests:0,days:2},{id:"DCE-1335",title:"Test data automation",sp:5,status:"partial",retests:2,days:4},{id:"DCE-1336",title:"Sprint report format",sp:2,status:"done",retests:0,days:1}],defects:{total:16,critical:1,high:5,medium:7,low:3},zephyr:[{cycle:"iOS Biometric SIT",run:42,pass:38,fail:4},{cycle:"Regression – Core",run:110,pass:104,fail:6}]},
+  20:{committed:42,delivered:34,stories:[{id:"DCE-1341",title:"Biometric enrolment – Android SIT",sp:5,status:"carried",retests:4,days:9},{id:"DCE-1352",title:"Open Banking consent flow",sp:8,status:"done",retests:1,days:4},{id:"DCE-1363",title:"Nationwide account migration API",sp:13,status:"done",retests:2,days:6},{id:"DCE-1371",title:"Push notification – iOS 17",sp:3,status:"done",retests:0,days:2},{id:"DCE-1385",title:"Regulatory KYC re-verification",sp:8,status:"partial",retests:3,days:7},{id:"DCE-1392",title:"Test data provisioning script",sp:5,status:"blocked",retests:0,days:0}],defects:{total:23,critical:3,high:9,medium:8,low:3},zephyr:[{cycle:"Regression – Core Banking",run:148,pass:131,fail:17},{cycle:"Biometric SIT – Android",run:42,pass:28,fail:12},{cycle:"Biometric SIT – iOS",run:42,pass:38,fail:3},{cycle:"API Integration – Nationwide",run:67,pass:65,fail:2},{cycle:"KYC Regression",run:55,pass:46,fail:9}]},
+  21:{committed:44,delivered:null,stories:[{id:"DCE-1400",title:"KYC automation pipeline",sp:13,status:"planned",retests:0,days:0},{id:"DCE-1401",title:"Nationwide merger API phase 2",sp:13,status:"planned",retests:0,days:0},{id:"DCE-1402",title:"Biometric Android SIT fix",sp:8,status:"planned",retests:0,days:0},{id:"DCE-1403",title:"Confluence retro export",sp:5,status:"planned",retests:0,days:0},{id:"DCE-1404",title:"Test data automation v2",sp:5,status:"planned",retests:0,days:0}],defects:{total:0,critical:0,high:0,medium:0,low:0},zephyr:[]},
+};
+const STUB_HEALTH = {
+  16:{quality:4,process:4,teamwork:4,delivery:4},
+  17:{quality:4,process:3,teamwork:5,delivery:4},
+  18:{quality:3,process:3,teamwork:4,delivery:3},
+  19:{quality:4,process:4,teamwork:4,delivery:4},
+  20:{quality:3,process:3,teamwork:4,delivery:3},
+  21:{quality:null,process:null,teamwork:null,delivery:null},
+};
+
+/* ════════════════════════════════════
+   CONSTANTS
+════════════════════════════════════ */
+const HEROES=[
+  {name:"Iron Man",emoji:"🦾",color:"#B91C1C",bg:"#FEE2E2"},
+  {name:"Thor",emoji:"⚡",color:"#1D4ED8",bg:"#DBEAFE"},
+  {name:"Black Widow",emoji:"🕷️",color:"#374151",bg:"#F3F4F6"},
+  {name:"Captain America",emoji:"🛡️",color:"#1E40AF",bg:"#EFF6FF"},
+  {name:"Hulk",emoji:"💚",color:"#166534",bg:"#DCFCE7"},
+  {name:"Hawkeye",emoji:"🎯",color:"#7C3AED",bg:"#EDE9FE"},
+];
+const AVC=[{bg:"#FEE2E2",c:"#991B1B"},{bg:"#DBEAFE",c:"#1E40AF"},{bg:"#DCFCE7",c:"#166534"},{bg:"#EDE9FE",c:"#4C1D95"},{bg:"#FEF3C7",c:"#92400E"},{bg:"#FCE7F3",c:"#9D174D"},{bg:"#F0FDF4",c:"#14532D"}];
+const RCOLS={SM:"#E4003B",QA:"#7C3AED",DEV:"#0891B2",CLOUD:"#059669",PO:"#D97706",BA:"#374151"};
+const QUIZ_BANKS={
+  "Iron Man":[{q:"What powers Iron Man's suit?",opts:["Solar panels","Arc Reactor","Nuclear core","Vibranium cell"],ans:1,cat:"Iron Man"},{q:"A 'spike' in Agile is?",opts:["Critical bug","Research task to reduce uncertainty","Emergency hotfix","Blocked story"],ans:1,cat:"Agile"},{q:"What does API stand for?",opts:["Application Programming Interface","Automated Process Integration","Application Protocol Index","Advanced Programming Input"],ans:0,cat:"Tech"},{q:"Typical sprint length in Scrum?",opts:["1 week","2–4 weeks","1 month","6 weeks"],ans:1,cat:"Agile"},{q:"Stark Industries is known for?",opts:["Banking software","Weapons & technology","Biotech","Space travel"],ans:1,cat:"Iron Man"}],
+  "Thor":[{q:"Thor's hammer is called?",opts:["Stormbreaker","Gungnir","Mjolnir","Excalibur"],ans:2,cat:"Thor"},{q:"CI/CD stands for?",opts:["Code Integration/Deploy","Continuous Integration / Continuous Delivery","Cloud Infra/Deploy","Continuous Improvement/CD"],ans:1,cat:"Tech"},{q:"Thor is god of?",opts:["War","Thunder & Lightning","Wisdom","Sea"],ans:1,cat:"Thor"},{q:"Which Agile ceremony is for self-reflection?",opts:["Sprint Planning","Daily Standup","Sprint Review","Retrospective"],ans:3,cat:"Agile"},{q:"Thor is from which realm?",opts:["Midgard","Asgard","Jotunheim","Vanaheim"],ans:1,cat:"Thor"}],
+  "Black Widow":[{q:"Natasha Romanoff's alias?",opts:["Scarlet Witch","Black Widow","Mockingbird","Agent 13"],ans:1,cat:"BW"},{q:"GDPR stands for?",opts:["General Data Privacy Regulation","General Data Protection Regulation","Global Data Privacy Rights","General Digital Protection Rules"],ans:1,cat:"Compliance"},{q:"'Regression testing' means?",opts:["Testing new features","Re-testing to confirm fixes didn't break existing","Performance testing","Security testing"],ans:1,cat:"QA"},{q:"Black Widow trained in?",opts:["SHIELD Academy","Red Room","Hydra base","KGB"],ans:1,cat:"BW"},{q:"'Shift-left testing' means?",opts:["Moving QA to prod","Testing earlier in dev cycle","Testing left browsers","Shifting location"],ans:1,cat:"QA"}],
+  "Captain America":[{q:"Captain America's real name?",opts:["James Rogers","Steve Rogers","Sam Wilson","Bucky Barnes"],ans:1,cat:"Cap"},{q:"PO in Scrum stands for?",opts:["Project Officer","Product Owner","Process Owner","Platform Owner"],ans:1,cat:"Agile"},{q:"Cap's shield is made of?",opts:["Titanium","Adamantium","Vibranium","Carbonadium"],ans:2,cat:"Cap"},{q:"'Definition of Done' means?",opts:["When PM approves","Agreed checklist work must meet","When code deploys","When QA signs off"],ans:1,cat:"Agile"},{q:"Steve Rogers was frozen in?",opts:["1930s","1940s","1950s","1960s"],ans:1,cat:"Cap"}],
+  "Hulk":[{q:"Bruce Banner's alter ego?",opts:["Thor","Iron Man","Hulk","Hawkeye"],ans:2,cat:"Hulk"},{q:"Velocity in Scrum measures?",opts:["Team speed","Story points per sprint","Lines of code","Bugs fixed"],ans:1,cat:"Agile"},{q:"What colour is the Hulk?",opts:["Blue","Red","Green","Purple"],ans:2,cat:"Hulk"},{q:"Triggers Banner's transformation?",opts:["Fear","Anger","Hunger","Sunlight"],ans:1,cat:"Hulk"},{q:"'Blue-green deployment' means?",opts:["Two clouds","Two identical envs for zero-downtime","Colour branches","Docker strategy"],ans:1,cat:"DevOps"}],
+  "Hawkeye":[{q:"Hawkeye's weapon?",opts:["Guns","Swords","Bow & Arrow","Shields"],ans:2,cat:"HE"},{q:"A 'user story' is?",opts:["Bug report","Feature desc from user perspective","Test case","Deployment plan"],ans:1,cat:"Agile"},{q:"Clint Barton's hero name?",opts:["Hawkeye","Quicksilver","Falcon","Vision"],ans:0,cat:"HE"},{q:"SIT stands for?",opts:["System Integration Testing","Software Inspection Tool","Sprint Integration Task","Systematic Issue Tracker"],ans:0,cat:"QA"},{q:"Hawkeye's skill despite no powers?",opts:["Perfect memory","Perfect accuracy","Super strength","Mind reading"],ans:1,cat:"HE"}],
+};
+
+/* ════════════════════════════════════
+   STATE — persisted to localStorage
+════════════════════════════════════ */
+let CU={name:"",role:"QA"};
+
+let curSprint=20,curTab=0,curView="board";
+
+let SPRINTS=[
+  {id:16,name:"Sprint 1.6",dates:"14–25 Apr",goal:"API v2 foundations + OAuth layer",vel:38,status:"done",heroIdx:0,jiraKey:"DCE-S16",zephyrCycle:"S1.6 Regression",team:["Priya K.","James T.","Sarah M.","Dev R."],quizCount:5,teamName:""},
+  {id:17,name:"Sprint 1.7",dates:"28 Apr–9 May",goal:"Mobile biometrics v1 — iOS + Android enrolment",vel:41,status:"done",heroIdx:1,jiraKey:"DCE-S17",zephyrCycle:"S1.7 Regression",team:["Priya K.","James T.","Sarah M.","Dev R.","Aisha B."],quizCount:5,teamName:""},
+  {id:18,name:"Sprint 1.8",dates:"12–23 May",goal:"Android SIT environment + KYC document flow",vel:36,status:"done",heroIdx:2,jiraKey:"DCE-S18",zephyrCycle:"S1.8 Regression",team:["Priya K.","James T.","Sarah M.","Dev R.","Tom W."],quizCount:5,teamName:""},
+  {id:19,name:"Sprint 1.9",dates:"26 May–6 Jun",goal:"iOS biometrics SIT regression + iOS 17 compat",vel:39,status:"done",heroIdx:3,jiraKey:"DCE-S19",zephyrCycle:"S1.9 Regression",team:["Priya K.","James T.","Sarah M.","Dev R.","Aisha B.","Tom W."],quizCount:5,teamName:""},
+  {id:20,name:"Sprint 2.0",dates:"9–20 Jun",goal:"Nationwide migration API + Android biometric SIT below 10% fail rate",vel:34,status:"active",heroIdx:0,jiraKey:"DCE-S20",zephyrCycle:"S2.0 Full Regression",team:["Priya K.","James T.","Sarah M.","Dev R.","Aisha B.","Tom W.","Mei L."],quizCount:5,teamName:"Avengers Squad"},
+  {id:21,name:"Sprint 2.1",dates:"23 Jun–4 Jul",goal:"KYC automation pipeline + Nationwide merger integration phase 2",vel:null,status:"upcoming",heroIdx:1,jiraKey:"DCE-S21",zephyrCycle:"S2.1 Regression",team:["Priya K.","James T.","Sarah M.","Dev R.","Aisha B.","Tom W.","Mei L."],quizCount:5,teamName:""},
+];
+
+function loadLS(key,def){try{const v=localStorage.getItem("riq_"+key);return v?JSON.parse(v):def;}catch{return def;}}
+function saveLS(key,val){try{localStorage.setItem("riq_"+key,JSON.stringify(val));}catch{}}
+
+let commitments=loadLS("commitments",[
+  {id:1,text:"Standardise sprint test report format",owner:"Mei L.",done:true,sprint:19,rolledTo:null},
+  {id:2,text:"Align story point estimation across squads",owner:"James T.",done:false,sprint:19,rolledTo:null},
+  {id:3,text:"Set up dedicated SIT environment for Android",owner:"Tom W.",done:false,sprint:19,rolledTo:null},
+]);
+let actions=loadLS("actions",[
+  {id:101,text:"Investigate Android SIT env config — biometric failures",owner:"Dev R.",done:false,sprint:20,rolledTo:null},
+  {id:102,text:"Automate test data generation for KYC flows",owner:"Priya K.",done:false,sprint:20,rolledTo:null},
+  {id:103,text:"Add regression buffer to sprint planning (+1 day)",owner:"James T.",done:false,sprint:20,rolledTo:null},
+  {id:104,text:"Create biometric failure run-book",owner:"Aisha B.",done:false,sprint:20,rolledTo:null},
+]);
+// goalVotes: { userKey: optionIndex }  — one entry per user, single vote
+let goalVotes=loadLS("goalVotes",{});
+let moodVote=loadLS("moodVote",null);
+let radarScores=loadLS("radarScores",{quality:3,process:3,teamwork:4,delivery:3});
+let confessions=loadLS("confessions",["Android SIT environment hasn't been fixed in two sprints — we keep saying we'll investigate but never prioritise it.","Test data for KYC keeps blocking stories. We need to automate this but it gets deprioritised every sprint.","Planning estimates feel like guesswork — we need a proper reference point."]);
+let quickWins=loadLS("quickWins",[
+  {id:1,text:"iOS biometric pass rate jumped from 67% to 95% in one sprint — Sarah M's debugging was outstanding.",nomBy:"Dev R.",votes:4,voted:false},
+  {id:2,text:"Nationwide API integration landed on time despite 2 weeks of uncertainty around the data model.",nomBy:"Priya K.",votes:3,voted:false},
+]);
+let starVotes=loadLS("starVotes",{});
+let shoutouts=loadLS("shoutouts",[{name:"Sarah M.",text:"Drove iOS biometric improvement from 67% to 95% pass rate.",from:"Dev R.",color:1}]);
+let starOS={name:"Sarah M.",role:"QA Engineer",color:1};
+let aiInsights=loadLS("aiInsights",{});
+let miroStickies=loadLS("miroStickies",[
+  {id:"ai1",col:"well",text:"CI/CD pipeline ran without failures",author:"RetroIQ AI",color:"sai",x:8,y:46,w:126,h:72},
+  {id:"ai2",col:"well",text:"Nationwide API merged on time",author:"RetroIQ AI",color:"sai",x:142,y:46,w:126,h:72},
+  {id:"ai3",col:"improve",text:"Android biometric SIT — 12 failures",author:"RetroIQ AI",color:"sai",x:8,y:46,w:126,h:72},
+  {id:"ai4",col:"actions",text:"Fix Android SIT env config this sprint",author:"RetroIQ AI",color:"sai",x:8,y:46,w:126,h:86},
+]);
+let stickyCol="sy",miroAddCol="well";
+const MCOLS=[
+  {key:"well",label:"✅ Went Well",color:"#166534",bg:"#DCFCE7"},
+  {key:"improve",label:"⚠️ Needs Improvement",color:"#9A3412",bg:"#FFF7ED"},
+  {key:"actions",label:"▶️ Action Points",color:"#4C1D95",bg:"#EDE9FE"},
+  {key:"celebrate",label:"🎉 Team Wins",color:"#1E40AF",bg:"#EFF6FF"},
+];
+const TABS=[
+  {icon:"ti-layout-dashboard",label:"Dashboard"},
+  {icon:"ti-snowflake",label:"Ice Breaker"},
+  {icon:"ti-rotate-clockwise",label:"Commitments"},
+  {icon:"ti-target",label:"Sprint Goals"},
+  {icon:"ti-sticky-note",label:"Retro Board"},
+  {icon:"ti-checkbox",label:"Actions"},
+  {icon:"ti-star",label:"Recognition"},
+];
+const ROOMS={};
+let myRoom=null,myPID="",myAnsQ=null,_tInt=null;
+let wStep=0,wData={};
+const W_STEPS=["Sprint Info","Team","Theme & Quiz","Jira & Zephyr","Review"];
+
+/* ════════════════════════════════════
+   BROADCASTCHANNEL — real cross-tab sync
+════════════════════════════════════ */
+let BC=null;
+try{BC=new BroadcastChannel("retroiq_quiz");}catch(e){}
+function bcSend(msg){try{if(BC)BC.postMessage(msg);}catch(e){}}
+if(BC){BC.onmessage=function(e){
+  const m=e.data;
+  if(!m)return;
+  if(m.type==="room_update"&&myRoom&&myRoom.code===m.code){
+    Object.assign(myRoom,m.room);
+    rContent();
+  }
+};}
+
+/* ════════════════════════════════════
+   SESSION — restore from localStorage
+════════════════════════════════════ */
+/* ════════════════════════════════════
+   AUTH SYSTEM — users, access requests, SM approval
+════════════════════════════════════ */
+
+/* User registry — persisted in localStorage
+   Each user: {name, email, password, role, status: 'approved'|'pending'}
+   SM accounts are auto-approved on first register */
+let USERS = loadLS("users", [
+  {name:"Priya K.",email:"priya.k@cognizant.com",password:"Test1234",role:"SM",status:"approved"},
+  {name:"James T.",email:"james.t@cognizant.com",password:"Test1234",role:"DEV",status:"approved"},
+]);
+let ACCESS_REQUESTS = loadLS("accessRequests", []);
+
+function authShow(view){
+  ["signin","register","pending"].forEach(v=>{
+    const el=document.getElementById("auth-"+v);
+    if(el)el.classList.toggle("active",v===view);
+  });
+  // clear errors on switch
+  ["si-err","reg-err","reg-ok"].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove("show");});
+}
+
+function togglePw(inputId,btn){
+  const inp=document.getElementById(inputId);if(!inp)return;
+  const show=inp.type==="password";inp.type=show?"text":"password";
+  const ic=btn.querySelector("i");if(ic)ic.className=show?"ti ti-eye-off":"ti ti-eye";
+}
+
+function showForgot(){
+  alert("In production this would trigger a Cognizant password reset email.\n\nFor demo: use any registered password (e.g. Test1234).");
+}
+
+function doCognizantSSO(){
+  // Simulate Cognizant SSO — logs in as Prachi Joshi (SM)
+  // Ensure Prachi Joshi exists as an approved SM
+  const prachiEmail="prachi.joshi3@cognizant.com";
+  let prachi=USERS.find(u=>u.email.toLowerCase()===prachiEmail);
+  if(!prachi){
+    prachi={name:"Prachi Joshi",email:prachiEmail,password:"CognizantSSO2026",role:"SM",status:"approved"};
+    USERS.push(prachi);
+    saveLS("users",USERS);
+  } else {
+    prachi.status="approved";
+    prachi.role="SM";
+    saveLS("users",USERS);
+  }
+  CU={name:"Prachi Joshi",role:"SM",email:prachiEmail};
+  saveLS("session",{name:"Prachi Joshi",role:"SM",email:prachiEmail});
+  document.getElementById("ls").style.display="none";
+  document.getElementById("app").style.display="flex";
+  updateUI();init();
+}
+
+function doSignIn(){
+  const email=(document.getElementById("si-email")?.value||"").trim().toLowerCase();
+  const pw=(document.getElementById("si-pw")?.value||"").trim();
+  const errEl=document.getElementById("si-err");
+  function showErr(msg){if(errEl){errEl.textContent=msg;errEl.classList.add("show");}}
+
+  if(!email||!pw){showErr("Please enter your email and password.");return;}
+
+  const user=USERS.find(u=>u.email.toLowerCase()===email);
+  if(!user){showErr("No account found with this email. Please register first.");return;}
+  if(user.password!==pw){showErr("Incorrect password. Please try again.");return;}
+
+  if(user.status==="pending"){
+    // Show pending popup
+    const pn=document.getElementById("pending-uname");const pr=document.getElementById("pending-urole");
+    const pa=document.getElementById("pending-avatar");
+    if(pn)pn.textContent=user.name;
+    if(pr)pr.textContent=user.role+" · "+user.email;
+    if(pa)pa.textContent=user.name.split(" ").map(n=>n[0]).join("").slice(0,2).toUpperCase();
+    authShow("pending");
+    return;
+  }
+
+  // Approved — enter app
+  CU={name:user.name,role:user.role,email:user.email};
+  saveLS("session",{name:user.name,role:user.role,email:user.email});
+  document.getElementById("ls").style.display="none";
+  document.getElementById("app").style.display="flex";
+  updateUI();init();
+}
+
+function doRegister(){
+  const name=(document.getElementById("reg-name")?.value||"").trim();
+  const email=(document.getElementById("reg-email")?.value||"").trim().toLowerCase();
+  const pw=(document.getElementById("reg-pw")?.value||"").trim();
+  const pw2=(document.getElementById("reg-pw2")?.value||"").trim();
+  const role=document.getElementById("reg-role")?.value||"";
+  const errEl=document.getElementById("reg-err");
+  const okEl=document.getElementById("reg-ok");
+  function showErr(msg){if(errEl){errEl.textContent=msg;errEl.classList.add("show");}if(okEl)okEl.classList.remove("show");}
+  function showOk(msg){if(okEl){okEl.textContent=msg;okEl.classList.add("show");}if(errEl)errEl.classList.remove("show");}
+
+  if(!name||!email||!pw||!pw2||!role){showErr("All fields are required.");return;}
+  if(!email.includes("@")){showErr("Please enter a valid email address.");return;}
+  if(pw.length<8){showErr("Password must be at least 8 characters.");return;}
+  if(pw!==pw2){showErr("Passwords do not match.");return;}
+  if(USERS.find(u=>u.email.toLowerCase()===email)){showErr("An account with this email already exists.");return;}
+
+  const newUser={name,email,password:pw,role,status:role==="SM"?"approved":"pending"};
+  USERS.push(newUser);
+  saveLS("users",USERS);
+
+  if(role==="SM"){
+    // SM auto-approved
+    showOk("✓ Account created! You can now sign in as Scrum Master.");
+    setTimeout(()=>{authShow("signin");document.getElementById("si-email").value=email;},1800);
+  } else {
+    // Teammate — add to access requests for SM
+    const req={id:Date.now(),name,email,role,status:"pending",requestedAt:new Date().toLocaleDateString()};
+    ACCESS_REQUESTS.push(req);
+    saveLS("accessRequests",ACCESS_REQUESTS);
+    // Show pending screen
+    const pn=document.getElementById("pending-uname");const pr=document.getElementById("pending-urole");
+    const pa=document.getElementById("pending-avatar");
+    if(pn)pn.textContent=name;
+    if(pr)pr.textContent=role+" · "+email;
+    if(pa)pa.textContent=name.split(" ").map(n=>n[0]).join("").slice(0,2).toUpperCase();
+    setTimeout(()=>authShow("pending"),400);
+  }
+}
+
+/* SM: approve access request */
+function smApproveAccess(email){
+  const user=USERS.find(u=>u.email.toLowerCase()===email.toLowerCase());
+  const req=ACCESS_REQUESTS.find(r=>r.email.toLowerCase()===email.toLowerCase());
+  if(user)user.status="approved";
+  if(req)req.status="approved";
+  saveLS("users",USERS);saveLS("accessRequests",ACCESS_REQUESTS);
+  rSettings();
+}
+function smDenyAccess(email){
+  const idx=USERS.findIndex(u=>u.email.toLowerCase()===email.toLowerCase());
+  const ridx=ACCESS_REQUESTS.findIndex(r=>r.email.toLowerCase()===email.toLowerCase());
+  if(idx>-1)USERS.splice(idx,1);
+  if(ridx>-1)ACCESS_REQUESTS[ridx].status="denied";
+  saveLS("users",USERS);saveLS("accessRequests",ACCESS_REQUESTS);
+  rSettings();
+}
+
+/* On load — check if there's a valid approved session */
+(function checkSession(){
+  const sess=loadLS("session",null);
+  if(sess&&sess.name&&sess.role&&sess.email){
+    const user=USERS.find(u=>u.email===sess.email&&u.status==="approved");
+    if(user){
+      CU={name:user.name,role:user.role,email:user.email};
+      document.getElementById("ls").style.display="none";
+      document.getElementById("app").style.display="flex";
+      // updateUI and init called after DOM ready
+      setTimeout(()=>{updateUI();init();},0);
+    }
+  }
+})();
+function updateUI(){
+  const ini=CU.name.split(" ").map(n=>n[0]).join("").toUpperCase().slice(0,2);
+  document.getElementById("uav").textContent=ini;
+  document.getElementById("uname").textContent=CU.name;
+  const rb=document.getElementById("urole");rb.textContent=CU.role;rb.className="rtag rt-"+CU.role.toLowerCase();
+  // User menu name + role
+  const umn=document.getElementById("um-name");if(umn)umn.textContent=CU.name;
+  const umr=document.getElementById("um-role");if(umr)umr.textContent=CU.role+" · "+(CU.email||"");
+  const ums=document.getElementById("um-settings");if(ums)ums.style.display=CU.role==="SM"?"flex":"none";
+  // Settings tab (SM only)
+  const stab=document.getElementById("tt-settings");
+  if(stab){
+    stab.style.display=CU.role==="SM"?"":"none";
+    const pending=USERS.filter(u=>u.status==="pending").length;
+    stab.textContent="⚙️ Settings"+(pending>0?` (${pending})`:"");
+  }
+  updateTeamDisplay();
+}
+
+function toggleUserMenu(){
+  const menu=document.getElementById("user-menu");
+  if(!menu)return;
+  menu.style.display=menu.style.display==="none"?"block":"none";
+  if(menu.style.display==="block"){
+    // Close on outside click
+    setTimeout(()=>{document.addEventListener("click",function h(e){if(!document.getElementById("user-pill")?.contains(e.target)&&!menu.contains(e.target)){menu.style.display="none";document.removeEventListener("click",h);}});},10);
+  }
+}
+
+function rSettings(){
+  const sc=document.getElementById("settings-content");if(!sc)return;
+  const pending=USERS.filter(u=>u.status==="pending");
+  const approved=USERS.filter(u=>u.status==="approved");
+  sc.innerHTML=`
+    <div style="font-size:22px;font-weight:800;color:var(--text);margin-bottom:4px">Settings</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:20px">Scrum Master controls · Manage team access</div>
+
+    <div class="card" style="margin-bottom:14px">
+      <div class="ct" style="margin-bottom:11px">
+        <i class="ti ti-user-check"></i>Access Requests
+        ${pending.length>0?`<span style="margin-left:auto;font-size:10px;padding:2px 9px;border-radius:20px;background:#FEE2E2;color:#991B1B;font-weight:700">${pending.length} pending</span>`:`<span style="margin-left:auto;font-size:10px;padding:2px 9px;border-radius:20px;background:#DCFCE7;color:#166534;font-weight:700">All clear</span>`}
+      </div>
+      ${pending.length===0?`<div style="text-align:center;padding:22px;color:var(--muted);font-size:11px"><div style="font-size:28px;margin-bottom:6px">✅</div>No pending access requests</div>`
+      :pending.map(u=>`<div style="display:flex;align-items:center;gap:10px;padding:10px 11px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:var(--r);margin-bottom:7px;flex-wrap:wrap;gap:8px">
+        <div style="width:34px;height:34px;border-radius:50%;background:#DBEAFE;color:#1E40AF;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0">${u.name.split(" ").map(n=>n[0]).join("").slice(0,2).toUpperCase()}</div>
+        <div style="flex:1;min-width:120px"><div style="font-size:12px;font-weight:700">${u.name}</div><div style="font-size:10px;color:var(--muted)">${u.email} · ${u.role}</div><div style="font-size:9px;color:#D97706;font-weight:600;margin-top:2px">⏳ Requested access</div></div>
+        <div style="display:flex;gap:6px;flex-shrink:0">
+          <button class="btn btn-ok" style="font-size:11px;padding:5px 12px" onclick="smApproveAccess('${u.email}')"><i class="ti ti-check"></i>Approve</button>
+          <button class="btn" style="background:#FEE2E2;color:#991B1B;border:1px solid #FECACA;font-size:11px;padding:5px 12px" onclick="smDenyAccess('${u.email}')"><i class="ti ti-x"></i>Deny</button>
+        </div>
+      </div>`).join("")}
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <div class="ct" style="margin-bottom:11px"><i class="ti ti-users"></i>Approved Team Members <span style="margin-left:auto;font-size:10px;color:var(--muted)">${approved.length} members</span></div>
+      ${approved.map((u,i)=>{const av=AVC[i%AVC.length];const rc=RCOLS[u.role]||"#888";return`<div style="display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #F0EEF8"><div style="width:30px;height:30px;border-radius:50%;background:${av.bg};color:${av.c};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0">${u.name.split(" ").map(n=>n[0]).join("").slice(0,2).toUpperCase()}</div><div style="flex:1"><div style="font-size:12px;font-weight:600">${u.name}${u.email===CU.email?" <span style='font-size:9px;padding:1px 6px;border-radius:20px;background:#EFF6FF;color:#0A4DA6;font-weight:700'>You</span>":""}</div><div style="font-size:10px;color:var(--muted)">${u.email}</div></div><span style="font-size:9px;padding:2px 8px;border-radius:20px;background:${rc};color:#fff;font-weight:700">${u.role}</span><span style="font-size:9px;padding:2px 7px;border-radius:20px;background:#DCFCE7;color:#166534;font-weight:700">Approved</span></div>`;}).join("")}
+    </div>
+
+    <div class="card">
+      <div class="ct" style="margin-bottom:11px"><i class="ti ti-login"></i>Session</div>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 0">
+        <div style="width:36px;height:36px;border-radius:50%;background:#FFF0F3;color:var(--vm);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800">${CU.name.split(" ").map(n=>n[0]).join("").slice(0,2).toUpperCase()}</div>
+        <div style="flex:1"><div style="font-size:12px;font-weight:700">${CU.name}</div><div style="font-size:10px;color:var(--muted)">${CU.email||""} · ${CU.role}</div></div>
+        <button class="btn btn-sec" style="font-size:11px" onclick="doSignOut()"><i class="ti ti-logout"></i>Sign out</button>
+      </div>
+    </div>
+  `;
+}
+
+function doSignOut(){
+  document.getElementById("user-menu").style.display="none";
+  if(!confirm("Sign out of RetroIQ?"))return;
+  try{localStorage.removeItem("riq_session");}catch(e){}
+  // Show login, hide app
+  document.getElementById("app").style.display="none";
+  document.getElementById("ls").style.display="flex";
+  authShow("signin");
+  // Reset app state
+  CU={name:"",role:"",email:""};
+  document.getElementById("si-email").value="";
+  document.getElementById("si-pw").value="";
+  const siErr=document.getElementById("si-err");if(siErr)siErr.classList.remove("show");
+}
+function updateTeamDisplay(){
+  const sp=getSP();
+  const spName=sp?.name||"Sprint "+curSprint;
+  const tn=sp?.teamName||"";
+  const tnTop=document.getElementById("team-name-top");
+  if(tnTop)tnTop.textContent="⚡ "+(tn||spName);
+  const badge=document.getElementById("sprint-badge");
+  if(badge)badge.textContent=spName;
+  const pill=document.getElementById("team-name-pill");
+  if(pill)pill.textContent=tn||spName;
+}
+
+/* ════════════════════════════════════
+   VIEWS
+════════════════════════════════════ */
+function showView(v){
+  curView=v;
+  ["about","trend","board","settings"].forEach(x=>{
+    const el=document.getElementById(x+"-view");
+    if(el)el.style.display=v===x?"flex":"none";
+    document.getElementById("tt-"+x)?.classList.toggle("active",v===x);
+  });
+  document.getElementById("board-view").style.display=v==="board"?"flex":"none";
+  if(v==="about")rAbout();
+  if(v==="trend")rTrend();
+  if(v==="settings")rSettings();
+}
+
+/* ════════════════════════════════════
+   CORE
+════════════════════════════════════ */
+function init(){rSprintList();rTabNav();rContent();rMobNav();}
+function getH(id){const s=SPRINTS.find(x=>x.id===id);return HEROES[(s?.heroIdx||0)%HEROES.length];}
+function getSP(){return SPRINTS.find(s=>s.id===curSprint);}
+function getJira(id){return STUB_JIRA[id]||null;}
+function rSprintList(){
+  document.getElementById("sprint-list").innerHTML=SPRINTS.map(s=>{
+    const h=HEROES[s.heroIdx%HEROES.length];
+    const dc=s.status==="active"?"sd-a":s.status==="upcoming"?"sd-u":"sd-d";
+    const tn=s.teamName?`<div class="sh">${s.teamName}</div>`:"";
+    return`<div class="si ${s.id===curSprint?"active":""}" onclick="selectSprint(${s.id})">
+      <div class="shdot" style="background:${h.bg};color:${h.color}">${h.emoji}</div>
+      <div style="flex:1;min-width:0"><div class="sn">${s.name}${s.status==="active"?' <span style="font-size:8px;color:#4ADE80">●</span>':""}</div>${tn}<div class="sv">${s.vel?s.vel+" SP delivered":"Upcoming"}</div></div>
+      <div style="display:flex;flex-direction:column;gap:3px;align-items:flex-end"><div class="sdot ${dc}"></div>${CU.role==="SM"?`<button onclick="event.stopPropagation();openWizard(${s.id})" style="border:none;background:none;cursor:pointer;color:rgba(255,255,255,.3);font-size:10px;padding:0" title="Edit"><i class="ti ti-settings"></i></button>`:""}</div>
+    </div>`;
+  }).join("");
+}
+function selectSprint(id){
+  curSprint=id;curTab=0;
+  document.querySelectorAll(".si").forEach(el=>el.classList.remove("active"));
+  document.querySelectorAll(".si")[SPRINTS.findIndex(s=>s.id===id)]?.classList.add("active");
+  const sp=SPRINTS.find(s=>s.id===id);
+  document.getElementById("sprint-badge").textContent=sp?.name||"Sprint "+id;
+  updateTeamDisplay();rTabNav();rContent();rMobNav();
+}
+function rTabNav(){
+  document.getElementById("tab-nav").innerHTML=TABS.map((t,i)=>`<button class="tb ${i===curTab?"active":""}" onclick="switchTab(${i})" id="tbn${i}"><span class="ts" id="tsp${i}">${i+1}</span><i class="ti ${t.icon}" style="font-size:10px"></i>${t.label}</button>`).join("");
+}
+function rMobNav(){
+  document.getElementById("mob-nav").innerHTML=TABS.map((t,i)=>`<button class="mob-tab ${i===curTab?"active":""}" onclick="switchTab(${i})"><i class="ti ${t.icon}"></i>${t.label.split(" ")[0]}</button>`).join("");
+}
+function switchTab(i){curTab=i;document.querySelectorAll(".tb").forEach((b,j)=>b.classList.toggle("active",j===i));document.querySelectorAll(".mob-tab").forEach((b,j)=>b.classList.toggle("active",j===i));rContent();}
+function markDone(i){const sp=document.getElementById("tsp"+i),btn=document.getElementById("tbn"+i);if(sp){sp.innerHTML='<i class="ti ti-check" style="font-size:8px"></i>';if(btn)btn.classList.add("done");}}
+function rContent(){[rDash,rIce,rCommit,rGoals,rBoardTab,rActTab,rRecog][curTab]();}
+function pfNav(pl,pi,nl,ni){return`<div class="pf-nav"><div>${pi!==null?`<button class="btn btn-sec" onclick="switchTab(${pi})"><i class="ti ti-arrow-left"></i>${pl}</button>`:""}</div><div style="display:flex;gap:6px">${ni!==null?`<button class="btn btn-vm" onclick="markDone(${curTab});switchTab(${ni})"><i class="ti ti-arrow-right"></i>${nl}</button>`:""}</div></div>`;}
+
+/* ════════════════════════════════════
+   AI INSIGHT — real Anthropic API call
+════════════════════════════════════ */
+async function fetchAIInsight(sprintId){
+  if(aiInsights[sprintId])return aiInsights[sprintId];
+  const d=getJira(sprintId);if(!d)return null;
+  const sp=SPRINTS.find(s=>s.id===sprintId);
+  const pct=d.delivered?Math.round((d.delivered/d.committed)*100):0;
+  const zPass=d.zephyr.length?Math.round(d.zephyr.reduce((a,z)=>a+z.pass,0)/d.zephyr.reduce((a,z)=>a+z.run,0)*100):0;
+  const prompt=`You are RetroIQ, an AI sprint coach for a Cognizant delivery team. Analyse ${sp?.name||"Sprint "+sprintId} data and return ONLY valid JSON (no markdown, no preamble).
+
+Sprint data:
+- Goal: "${sp?.goal}"
+- Committed: ${d.committed} SP, Delivered: ${d.delivered||"N/A"} SP (${pct}%)
+- Defects: ${d.defects.total} total (${d.defects.critical} critical, ${d.defects.high} high)
+- Test pass rate: ${zPass}%
+- Carried stories: ${d.stories.filter(s=>s.status==="carried"||s.status==="blocked").length}
+- Blocked: ${d.stories.filter(s=>s.status==="blocked").length}
+
+Return JSON: {"summary":"2-sentence sprint summary","anomalies":["anomaly1","anomaly2","anomaly3"],"questions":["retro question 1?","retro question 2?","retro question 3?","retro question 4?"],"recommendation":"one clear recommendation"}`;
+  try{
+    const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,messages:[{role:"user",content:prompt}]})});
+    const data=await r.json();
+    const text=data.content?.[0]?.text||"{}";
+    const clean=text.replace(/```json|```/g,"").trim();
+    const parsed=JSON.parse(clean);
+    aiInsights[sprintId]=parsed;
+    saveLS("aiInsights",aiInsights);
+    return parsed;
+  }catch(e){
+    const fallback={
+      summary:`Sprint ${sprintId} delivered ${pct}% of committed story points with a ${zPass}% test pass rate. ${d.defects.critical} critical defects require immediate attention.`,
+      anomalies:[`Delivery at ${pct}% — ${d.committed-(d.delivered||0)} SP not completed`,`${d.defects.critical} critical defects in this sprint`,`Test pass rate at ${zPass}% — ${d.zephyr.reduce((a,z)=>a+z.fail,0)} failures across test cycles`],
+      questions:["What was the root cause of the carried stories?","How do we prevent the same defect patterns repeating?","What slowed us down most this sprint?","What one process change would most improve next sprint?"],
+      recommendation:`Focus on ${d.stories.filter(s=>s.status==="blocked").length>0?"unblocking test data issues":"reducing defect carry-over"} before Sprint ${sprintId+1} planning.`
+    };
+    aiInsights[sprintId]=fallback;
+    return fallback;
+  }
+}
+
+/* ════════════════════════════════════
+   DASHBOARD — computed from stub data
+════════════════════════════════════ */
+function rDash(){
+  const ca=document.getElementById("content-area");
+  const h=getH(curSprint);const sp=getSP();const d=getJira(curSprint);
+  const agendaSteps=[
+    {n:1,icon:"📊",label:"Dashboard",desc:"Sprint data & AI insights",col:"#1D4ED8"},
+    {n:2,icon:"🎮",label:"Ice Breaker",desc:"Team quiz warm-up",col:"#7C3AED"},
+    {n:3,icon:"🔄",label:"Commitments",desc:"Review previous sprint",col:"#F59E0B"},
+    {n:4,icon:"🎯",label:"Goals",desc:"Did we meet the goal?",col:"#16A34A"},
+    {n:5,icon:"📌",label:"Retro Board",desc:"Mood · Health · Stickies",col:"#E4003B"},
+    {n:6,icon:"✅",label:"Actions",desc:"Assign & track",col:"#0891B2"},
+    {n:7,icon:"🏆",label:"Recognition",desc:"Stars & shoutouts",col:"#D97706"},
+  ];
+  if(!d){
+    ca.innerHTML=`<div class="tab-in">
+      <div class="hbanner" style="background:linear-gradient(135deg,${h.color}22,${h.bg})">
+        <div><div class="hl" style="color:${h.color}">${sp?.name||"Sprint "+curSprint} · ${h.name}${sp?.teamName?" · "+sp.teamName:""}</div>
+        <div class="ht" style="color:${h.color}">${sp?.goal?.slice(0,60)||"No goal set"}</div>
+        <div class="hs" style="color:${h.color}">${sp?.dates}</div></div>
+        <div class="hbig">${h.emoji}</div>
+      </div>
+      <div style="text-align:center;padding:22px 0;color:var(--muted);font-size:12px">No sprint data available yet — use Sprint Setup Wizard to configure.</div>
+    </div>`;return;}
+  const pct=d.delivered?Math.round((d.delivered/d.committed)*100):null;
+  const prevSprint=SPRINTS.find(s=>s.id===curSprint-1);
+  const velDiff=d.delivered&&prevSprint&&STUB_JIRA[prevSprint.id]?.delivered?d.delivered-STUB_JIRA[prevSprint.id].delivered:0;
+  const totalRun=d.zephyr.reduce((a,z)=>a+z.run,0);
+  const totalPass=d.zephyr.reduce((a,z)=>a+z.pass,0);
+  const passRate=totalRun>0?Math.round((totalPass/totalRun)*100):null;
+  const velData=SPRINTS.filter(s=>s.id<=curSprint&&STUB_JIRA[s.id]?.delivered).map(s=>({id:s.id,name:s.name,v:STUB_JIRA[s.id].delivered}));
+  const insightEl=`<div id="ai-insight-area"><div class="ib ib-ai"><i class="ti ti-brain"></i><span class="ibt" id="ai-status">Fetching AI sprint analysis...</span></div></div>`;
+  ca.innerHTML=`<div class="tab-in">
+    <div class="hbanner" style="background:linear-gradient(135deg,${h.color}22,${h.bg})">
+      <div><div class="hl" style="color:${h.color}">${sp?.name||"Sprint "+curSprint} · ${h.name}${sp?.teamName?" · "+sp.teamName:""}</div>
+      <div class="ht" style="color:${h.color}">${sp?.goal?.slice(0,55)||"No goal set"}${(sp?.goal?.length||0)>55?"...":""}</div>
+      <div class="hs" style="color:${h.color}">${sp?.dates} · ${sp?.jiraKey} · ${sp?.zephyrCycle}</div></div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><div class="hbig">${h.emoji}</div>${CU.role==="SM"?`<button class="btn btn-sec" style="font-size:10px;padding:4px 8px" onclick="openWizard(${curSprint})"><i class="ti ti-settings"></i>Edit</button>`:""}</div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#1A0A3B,#002169);border-radius:var(--rl);padding:12px 16px;margin-bottom:11px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div>
+        <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">Today's Retro Agenda — ${sp?.name}</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap">
+          ${agendaSteps.map(step=>`<div onclick="switchTab(${step.n-1})" style="display:flex;align-items:center;gap:4px;padding:4px 8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:20px;cursor:pointer;transition:background .15s" onmouseover="this.style.background='rgba(255,255,255,.16)'" onmouseout="this.style.background='rgba(255,255,255,.08)'">
+            <span style="font-size:11px">${step.icon}</span>
+            <span style="font-size:10px;font-weight:600;color:#fff">${step.label}</span>
+          </div>`).join("")}
+        </div>
+      </div>
+      <button class="btn btn-vm" style="padding:9px 18px;font-size:12px;font-weight:800;white-space:nowrap" onclick="markDone(0);switchTab(1)">🚀 Let's Begin Retro</button>
+    </div>
+
+    <div class="ib"><i class="ti ti-database-import"></i><span class="ibt">Data loaded from Jira ${sp?.jiraKey} + Zephyr "${sp?.zephyrCycle}" · Stub API layer</span></div>
+    ${insightEl}
+    <div class="mgrid">
+      <div class="mc"><div class="ml">Committed</div><div class="mv">${d.committed} SP</div><div class="md dm">${sp?.name}</div></div>
+      <div class="mc"><div class="ml">Delivered</div><div class="mv ${d.delivered&&d.delivered<d.committed?"db":""}">${d.delivered||"TBD"} SP</div><div class="md ${velDiff<0?"db":velDiff>0?"dg":"dm"}">${velDiff!==0?(velDiff>0?"↑":"↓")+Math.abs(velDiff)+" vs prior":"—"}</div></div>
+      <div class="mc"><div class="ml">Carried</div><div class="mv db">${d.stories.filter(s=>s.status==="carried").length}</div><div class="md db">stories</div></div>
+      <div class="mc"><div class="ml">Defects</div><div class="mv ${d.defects.critical>0?"db":""}">${d.defects.total}</div><div class="md db">${d.defects.critical} critical</div></div>
+      <div class="mc"><div class="ml">Pass rate</div><div class="mv ${passRate&&passRate<85?"dw":""}">${passRate!==null?passRate+"%":"TBD"}</div><div class="md dm">${totalPass}/${totalRun}</div></div>
+      <div class="mc"><div class="ml">Blocked</div><div class="mv">${d.stories.filter(s=>s.status==="blocked").length}</div><div class="md ${d.stories.filter(s=>s.status==="blocked").length>0?"db":"dm"}">stories</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:11px">
+      <div class="card"><div class="ct"><i class="ti ti-trending-up"></i>Velocity trend</div>${velData.map(v=>`<div class="vrow"><span class="vl" style="font-size:9px;width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${v.name}</span><div class="vt"><div class="vf" style="width:${Math.round((v.v/50)*100)}%;background:${v.id===curSprint&&v.v<38?"#dc2626":"#0A4DA6"}"></div></div><span class="vv" style="${v.id===curSprint&&v.v<38?"color:#dc2626":""}">${v.v}</span></div>`).join("")}</div>
+      <div class="card"><div class="ct"><i class="ti ti-bug"></i>Defects</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
+        <div style="text-align:center;padding:7px;background:#FEE2E2;border-radius:7px"><div style="font-size:16px;font-weight:800;color:#991B1B">${d.defects.critical}</div><div style="font-size:9px;color:#991B1B;font-weight:700">Critical</div></div>
+        <div style="text-align:center;padding:7px;background:#FEF3C7;border-radius:7px"><div style="font-size:16px;font-weight:800;color:#92400E">${d.defects.high}</div><div style="font-size:9px;color:#92400E;font-weight:700">High</div></div>
+        <div style="text-align:center;padding:7px;background:#FFF7ED;border-radius:7px"><div style="font-size:16px;font-weight:800;color:#C2410C">${d.defects.medium}</div><div style="font-size:9px;color:#C2410C;font-weight:700">Medium</div></div>
+        <div style="text-align:center;padding:7px;background:#F9FAFB;border-radius:7px"><div style="font-size:16px;font-weight:800;color:#6B7280">${d.defects.low}</div><div style="font-size:9px;color:#6B7280;font-weight:700">Low</div></div>
+      </div></div>
+    </div>
+    ${d.zephyr.length?`<div class="card"><div class="ct"><i class="ti ti-test-pipe"></i>Zephyr test cycles</div>
+      <table class="dt"><thead><tr><th>Cycle</th><th>Run</th><th>Pass</th><th>Fail</th><th>Pass%</th></tr></thead>
+      <tbody>${d.zephyr.map(z=>`<tr><td>${z.cycle}</td><td>${z.run}</td><td style="color:#166534;font-weight:600">${z.pass}</td><td style="${z.fail>5?"color:#dc2626;font-weight:700":z.fail>0?"color:#d97706":""}">${z.fail}</td><td style="font-weight:700">${Math.round((z.pass/z.run)*100)}%</td></tr>`).join("")}</tbody>
+      </table></div>`:""}
+    <div class="card"><div class="ct"><i class="ti ti-list"></i>Stories</div>
+      <table class="dt"><thead><tr><th>ID</th><th>Story</th><th>SP</th><th>Status</th><th>Retests</th></tr></thead>
+      <tbody>${d.stories.map(s=>`<tr><td style="color:var(--muted);font-size:10px;font-weight:600">${s.id}</td><td>${s.title}</td><td>${s.sp}</td><td><span class="chip chip-${s.status}">${s.status}</span></td><td style="${s.retests>=3?"color:#dc2626;font-weight:700":""}">${s.retests}</td></tr>`).join("")}</tbody>
+      </table>
+    </div>
+    ${pfNav(null,null,"Ice Breaker",1)}
+  </div>`;
+  markDone(0);
+  fetchAIInsight(curSprint).then(ins=>{
+    const el=document.getElementById("ai-insight-area");
+    if(!el||!ins)return;
+    el.innerHTML=`<div class="ai-insight-box">
+      <div class="ai-insight-hdr"><i class="ti ti-brain" style="font-size:13px;color:#7C3AED"></i><span style="font-size:11px;font-weight:700;color:#4C1D95">AI Sprint Analysis</span><span class="ai-tag">Powered by AI</span><span style="font-size:10px;color:var(--muted);margin-left:auto">Sprint ${curSprint}</span></div>
+      <div style="font-size:11px;color:#4C1D95;line-height:1.6;margin-bottom:9px">${ins.summary}</div>
+      <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px">Anomalies detected</div>
+      ${(ins.anomalies||[]).map(a=>`<div style="display:flex;align-items:flex-start;gap:5px;margin-bottom:4px"><span style="color:#dc2626;font-size:10px;margin-top:1px">▲</span><span style="font-size:11px;color:#374151">${a}</span></div>`).join("")}
+      <div class="divider" style="margin:9px 0"></div>
+      <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px">Suggested retro questions</div>
+      ${(ins.questions||[]).map(q=>`<div class="ai-question">💬 ${q}</div>`).join("")}
+      ${ins.recommendation?`<div style="background:#F5F0FF;border-radius:var(--r);padding:8px 11px;margin-top:6px;font-size:11px;color:#4C1D95;display:flex;align-items:flex-start;gap:6px"><i class="ti ti-bulb" style="font-size:12px;flex-shrink:0;margin-top:1px"></i>${ins.recommendation}</div>`:""}
+    </div>`;
+  });
+}
+
+/* ════════════════════════════════════
+   ICE BREAKER — BroadcastChannel sync
+════════════════════════════════════ */
+function rIce(){if(!myRoom)rIcePre();else if(myRoom.phase==="lobby")rIceLobby();else if(myRoom.phase==="question")rIceQ();else if(myRoom.phase==="reveal")rIceReveal();else if(myRoom.phase==="done")rIceLB();else rIcePre();}
+function rIcePre(){
+  const ca=document.getElementById("content-area");const h=getH(curSprint);const sp=getSP();const isSM=CU.role==="SM";
+  ca.innerHTML=`<div class="tab-in">
+    <div class="hbanner" style="background:linear-gradient(135deg,${h.color}22,${h.bg})">
+      <div><div class="hl" style="color:${h.color}">Ice Breaker · Sprint ${curSprint}</div>
+      <div class="ht" style="color:${h.color}">${h.name} Trivia Challenge</div>
+      <div class="hs" style="color:${h.color}">Live multiplayer · ${sp?.quizCount||5} questions · Room code sync</div></div>
+      <div class="hbig">${h.emoji}</div>
+    </div>
+    ${isSM?`<div class="card"><div class="ct"><i class="ti ti-crown"></i>SM Controls</div>
+      <p style="font-size:11px;color:var(--muted);margin-bottom:9px">Create room → share code → team opens RetroIQ in any browser tab and joins.</p>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px;flex-wrap:wrap">
+        <label style="font-size:11px;font-weight:600">Questions:</label>
+        <select id="qcnt" style="border:1px solid var(--border);border-radius:var(--r);padding:5px 8px;font-size:12px;font-family:inherit;background:#fff;color:var(--text);outline:none;font-weight:700">
+          <option value="3">3 questions</option><option value="5" ${(sp?.quizCount||5)===5?"selected":""}>5 questions</option><option value="7">7 questions</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn btn-vm" onclick="smCreate()"><i class="ti ti-door-enter"></i>Create room</button>
+        <button class="btn btn-sec" onclick="smEditQ()"><i class="ti ti-pencil"></i>Edit questions</button>
+      </div></div>
+    <div id="smed" style="display:none"></div>`:`<div class="card"><div class="ct"><i class="ti ti-door-enter"></i>Join quiz room</div>
+      <p style="font-size:11px;color:var(--muted);margin-bottom:9px">Get the room code from your Scrum Master.</p>
+      <div style="display:flex;gap:6px">
+        <input id="jcode" placeholder="ROOM CODE" style="flex:1;border:1.5px solid var(--border);border-radius:var(--r);padding:8px 11px;font-size:14px;font-weight:800;letter-spacing:4px;font-family:inherit;color:var(--text);outline:none;text-transform:uppercase" oninput="this.value=this.value.toUpperCase()"/>
+        <button class="btn btn-vm" onclick="playerJoin()"><i class="ti ti-login"></i>Join</button>
+      </div>
+      <div id="jst" style="margin-top:5px;font-size:11px;color:var(--muted)"></div>
+    </div>`}
+    ${pfNav("Dashboard",0,"Commitments",2)}
+  </div>`;}
+function smEditQ(){const ed=document.getElementById("smed");if(!ed)return;if(ed.style.display!=="none"){ed.style.display="none";return;}ed.style.display="block";const h=getH(curSprint);const qs=QUIZ_BANKS[h.name]||[];ed.innerHTML=`<div class="card"><div class="ct"><i class="ti ti-pencil"></i>Edit questions — ${h.name}</div>${qs.map((q,qi)=>`<div style="background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:10px;margin-bottom:7px"><div style="font-size:9px;font-weight:700;color:var(--muted);margin-bottom:4px">Q${qi+1}</div><input style="width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;font-size:11px;font-family:inherit;outline:none;margin-bottom:5px;background:#fff" id="qt${qi}" value="${q.q}"/><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:4px">${q.opts.map((o,oi)=>`<div style="display:flex;gap:3px;align-items:center"><span style="font-size:9px;font-weight:700;color:var(--muted)">${String.fromCharCode(65+oi)}.</span><input style="flex:1;padding:5px 7px;border:1px solid var(--border);border-radius:5px;font-size:10px;font-family:inherit;outline:none;background:#fff" id="qo${qi}_${oi}" value="${o}"/></div>`).join("")}</div><div style="display:flex;align-items:center;gap:4px"><span style="font-size:9px;color:var(--muted);font-weight:600">Correct:</span>${q.opts.map((_,oi)=>`<button onclick="setAns(${qi},${oi})" style="width:21px;height:21px;border-radius:50%;border:1.5px solid ${q.ans===oi?"#16a34a":"var(--border)"};background:${q.ans===oi?"#DCFCE7":"#fff"};font-size:9px;font-weight:700;cursor:pointer">${String.fromCharCode(65+oi)}</button>`).join("")}</div></div>`).join("")}<div style="display:flex;gap:5px;margin-top:6px"><button class="btn btn-sec" style="font-size:10px;padding:4px 9px" onclick="addQ()"><i class="ti ti-plus"></i>Add</button><button class="btn btn-ok" style="font-size:10px;padding:4px 9px" onclick="saveQ()"><i class="ti ti-check"></i>Save</button></div></div>`;}
+function setAns(qi,oi){const h=getH(curSprint);if(QUIZ_BANKS[h.name]?.[qi])QUIZ_BANKS[h.name][qi].ans=oi;smEditQ();smEditQ();}
+function delQ(qi){QUIZ_BANKS[getH(curSprint).name]?.splice(qi,1);smEditQ();smEditQ();}
+function addQ(){QUIZ_BANKS[getH(curSprint).name]?.push({q:"New question",opts:["A","B","C","D"],ans:0,cat:getH(curSprint).name});smEditQ();smEditQ();}
+function saveQ(){const h=getH(curSprint);const qs=QUIZ_BANKS[h.name];if(!qs)return;qs.forEach((q,qi)=>{const qt=document.getElementById("qt"+qi);if(qt)q.q=qt.value;q.opts.forEach((_,oi)=>{const o=document.getElementById(`qo${qi}_${oi}`);if(o)q.opts[oi]=o.value;});});document.getElementById("smed").style.display="none";alert("Saved!");}
+function smCreate(){
+  const h=getH(curSprint);const cnt=parseInt(document.getElementById("qcnt")?.value||5);
+  const qs=(QUIZ_BANKS[h.name]||[]).slice(0,cnt);
+  const code=h.name.replace(/\s/g,"").toUpperCase().slice(0,3)+(Math.floor(Math.random()*900)+100);
+  myPID="host_"+Date.now();
+  const room={code,phase:"lobby",questions:qs,currentQ:0,timeLeft:20,hostId:myPID,players:{}};
+  room.players[myPID]={name:CU.name,role:CU.role,answers:[],score:0};
+  ROOMS[code]=room;myRoom=room;
+  bcSend({type:"room_update",code,room});
+  rIceLobby();
+}
+function playerJoin(){
+  const code=(document.getElementById("jcode")?.value||"").trim().toUpperCase();
+  const st=document.getElementById("jst");
+  const room=ROOMS[code];
+  if(!room){if(st)st.innerHTML=`<span style="color:#dc2626;font-weight:600">Room "${code}" not found — check with your SM.</span>`;return;}
+  if(room.phase!=="lobby"){if(st)st.innerHTML=`<span style="color:#d97706;font-weight:600">Quiz already started.</span>`;return;}
+  myPID="p_"+Date.now();room.players[myPID]={name:CU.name,role:CU.role,answers:[],score:0};myRoom=room;
+  bcSend({type:"room_update",code,room});
+  if(st)st.innerHTML=`<span style="color:#16a34a;font-weight:600">✓ Joined room ${code}!</span>`;
+  setTimeout(()=>rIceLobby(),350);
+}
+function rIceLobby(){
+  const ca=document.getElementById("content-area");const room=myRoom;if(!room)return rIcePre();const h=getH(curSprint);const isH=myPID===room.hostId;
+  ca.innerHTML=`<div class="tab-in" style="text-align:center;padding:8px 0">
+    <div style="font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">Share code with your team</div>
+    <div class="rcode">${room.code}</div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:11px">${h.emoji} ${h.name} Trivia · ${room.questions.length} questions · 20s each · Cross-tab sync enabled</div>
+    <div style="font-size:11px;font-weight:700;color:var(--text);margin-bottom:7px">Players joined (${Object.keys(room.players).length})</div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:13px">
+      ${Object.values(room.players).map((p,i)=>{const av=AVC[i%AVC.length];const rc=RCOLS[p.role]||"#888";return`<div class="pchip"><div class="pav" style="background:${av.bg};color:${av.c}">${p.name.split(" ").map(n=>n[0]).join("").slice(0,2)}</div><span>${p.name}</span><span style="font-size:8px;padding:1px 5px;border-radius:10px;background:${rc};color:#fff;font-weight:700">${p.role}</span></div>`;}).join("")}
+    </div>
+    ${isH?`<div style="display:flex;gap:6px;justify-content:center"><button class="btn btn-ok" onclick="smStart()"><i class="ti ti-player-play"></i>Start quiz</button><button class="btn btn-gh" onclick="resetQuiz()"><i class="ti ti-x"></i>Cancel</button></div>`:`<div style="font-size:11px;color:var(--muted)"><div class="dots"><span></span><span></span><span></span></div> Waiting for SM to start...</div>`}
+    ${pfNav("Dashboard",0,"Skip",2)}
+  </div>`;}
+function smStart(){if(!myRoom)return;Object.values(myRoom.players).forEach(p=>{p.answers=[];p.score=0;});myRoom.currentQ=0;myRoom.phase="question";myAnsQ=null;startT();rIceQ();bcSend({type:"room_update",code:myRoom.code,room:myRoom});}
+function startT(){if(!myRoom)return;myRoom.timeLeft=20;clearInterval(_tInt);_tInt=setInterval(()=>{if(!myRoom||myRoom.phase!=="question"){clearInterval(_tInt);return;}myRoom.timeLeft--;const tv=document.getElementById("qtv");if(tv){tv.textContent=myRoom.timeLeft;if(myRoom.timeLeft<=5)tv.parentElement.classList.add("urg");}if(myRoom.timeLeft<=0){clearInterval(_tInt);doReveal();}},1000);}
+function rIceQ(){
+  const ca=document.getElementById("content-area");const room=myRoom;if(!room)return;const q=room.questions[room.currentQ];const tot=room.questions.length;const ans=myAnsQ!==null;const me=room.players[myPID];const isH=myPID===room.hostId;
+  ca.innerHTML=`<div class="tab-in"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;flex-wrap:wrap;gap:6px"><div><div style="font-size:9px;color:var(--muted);font-weight:700;text-transform:uppercase">Q${room.currentQ+1}/${tot} · ${q.cat||""}</div><div class="sbubs" style="margin-top:4px;justify-content:flex-start">${room.questions.map((_,i)=>{const a=me?.answers[i];return`<div class="sb ${i<room.currentQ?(a?.correct?"sbc":"sbw"):i===room.currentQ?"sbp":""}">${i<room.currentQ?(a?.correct?"✓":"✗"):i+1}</div>`;}).join("")}</div></div><div style="text-align:center"><div class="qtimer" id="qtimer-w"><span id="qtv" style="font-size:14px;font-weight:800">${room.timeLeft}</span></div></div></div>
+    <div class="qcard"><div style="font-size:24px;margin-bottom:7px">${getH(curSprint).emoji}</div><div class="qqt">${q.q}</div><div class="qog">${q.opts.map((o,i)=>`<button class="qo ${myAnsQ===i?"pend":""}" id="qo${i}" onclick="subAns(${i},${q.ans})" ${ans?"disabled":""}><span class="olet">${String.fromCharCode(65+i)}</span>${o}</button>`).join("")}</div>${ans?`<div style="margin-top:8px;font-size:11px;font-weight:700;color:var(--nation)">✓ Locked in...</div>`:""}</div>
+    ${isH?`<div style="display:flex;justify-content:flex-end"><button class="btn btn-sec" style="font-size:10px" onclick="doReveal()"><i class="ti ti-arrow-right"></i>Force reveal</button></div>`:""}</div>`;}
+function subAns(chosen,correct){if(myAnsQ!==null)return;myAnsQ=chosen;const isC=chosen===correct;const p=myRoom?.players[myPID];if(p){p.answers.push({chosen,correct:isC});if(isC)p.score++;}document.querySelectorAll(".qo").forEach((el,i)=>{el.disabled=true;if(i===chosen)el.classList.add("pend");});}
+function doReveal(){clearInterval(_tInt);const room=myRoom;if(!room)return;Object.entries(room.players).forEach(([,p])=>{if(p.answers.length<=room.currentQ)p.answers.push({chosen:-1,correct:false});});room.phase="reveal";bcSend({type:"room_update",code:room.code,room});rIceReveal();}
+function rIceReveal(){
+  const ca=document.getElementById("content-area");const room=myRoom;if(!room)return;const q=room.questions[room.currentQ];const me=room.players[myPID];const myA=me?.answers[room.currentQ];const isLast=room.currentQ>=room.questions.length-1;const isH=myPID===room.hostId;
+  ca.innerHTML=`<div class="tab-in"><div style="text-align:center;margin-bottom:11px"><div style="font-size:26px;margin-bottom:4px">${myA?.correct?"🎉":"😬"}</div><div style="font-size:14px;font-weight:800;color:${myA?.correct?"#16a34a":"#dc2626"}">${myA?.correct?"Correct!":"Not quite!"}</div></div>
+    <div class="qcard" style="margin-bottom:10px"><div class="qqt" style="margin-bottom:12px">${q.q}</div><div class="qog">${q.opts.map((o,i)=>`<div class="qo ${i===q.ans?"correct":myA?.chosen===i&&i!==q.ans?"wrong":""}"><span class="olet">${String.fromCharCode(65+i)}</span>${o}${i===q.ans?" ✓":""}</div>`).join("")}</div></div>
+    <div style="margin-bottom:10px">${Object.entries(room.players).sort((a,b)=>b[1].score-a[1].score).slice(0,6).map(([id,p],i)=>{const av=AVC[i%AVC.length];const a=p.answers[room.currentQ];return`<div style="display:flex;align-items:center;gap:7px;padding:5px 9px;background:${id===myPID?"#EFF6FF":"#fff"};border:1px solid ${id===myPID?"#BFDBFE":"var(--border)"};border-radius:var(--r);margin-bottom:3px"><div style="width:21px;height:21px;border-radius:50%;background:${av.bg};color:${av.c};display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800">${p.name.split(" ").map(n=>n[0]).join("").slice(0,2)}</div><div style="flex:1;font-size:11px;font-weight:600">${p.name}</div><div style="font-size:11px">${a?.correct?"✅":a?.chosen===-1?"⏰":"❌"}</div><div style="font-size:11px;font-weight:800;color:var(--nation)">${p.score}pts</div></div>`;}).join("")}</div>
+    ${isH?`<div style="display:flex;justify-content:center;gap:6px"><button class="btn ${isLast?"btn-ok":"btn-nat"}" onclick="${isLast?"finishQuiz()":"nextQ()"}"><i class="ti ti-${isLast?"trophy":"arrow-right"}"></i>${isLast?"See leaderboard":"Next Q"}</button></div>`:`<div style="text-align:center;font-size:11px;color:var(--muted)">Waiting for SM...</div>`}
+  </div>`;}
+function nextQ(){if(!myRoom)return;myRoom.currentQ++;myRoom.phase="question";myAnsQ=null;bcSend({type:"room_update",code:myRoom.code,room:myRoom});startT();rIceQ();}
+function finishQuiz(){clearInterval(_tInt);if(myRoom){myRoom.phase="done";bcSend({type:"room_update",code:myRoom.code,room:myRoom});}rIceLB();}
+function rIceLB(){
+  const ca=document.getElementById("content-area");const h=getH(curSprint);const room=myRoom;if(!room)return;const tot=room.questions.length;const sorted=Object.entries(room.players).sort((a,b)=>b[1].score-a[1].score);const pod=sorted.slice(0,3);
+  function pB(entry,place){if(!entry)return"";const[id,p]=entry;const idx=sorted.findIndex(e=>e[0]===id);const av=AVC[idx%AVC.length];const rc=RCOLS[p.role]||"#888";const crowns=["👑","🥈","🥉"];const bCls=["lb1","lb2","lb3"];return`<div class="lbpl lbp${place+1}"><div style="font-size:${place===0?"22px":"17px"}">${crowns[place]}</div><div class="lbav ${place===0?"lbav1":""}" style="background:${av.bg};color:${av.c}">${p.name.split(" ").map(n=>n[0]).join("").slice(0,2)}</div><div class="lbar ${bCls[place]}">${p.score}</div><div style="font-size:10px;font-weight:700;text-align:center;max-width:70px;line-height:1.3">${p.name}</div><span style="font-size:8px;padding:1px 5px;border-radius:10px;background:${rc};color:#fff;font-weight:700">${p.role}</span></div>`;}
+  ca.innerHTML=`<div class="tab-in"><div style="text-align:center;margin-bottom:14px"><div style="font-size:28px;margin-bottom:6px">${h.emoji} 🏆</div><div style="font-size:16px;font-weight:800">${h.name} Quiz — Final Results!</div></div>
+    <div class="lbwrap"><div class="lbpod">${[1,0,2].map(i=>pB(pod[i],i)).join("")}</div>
+    ${sorted.map(([id,p],i)=>{const av=AVC[i%AVC.length];const rc=RCOLS[p.role]||"#888";const pct=Math.round((p.score/tot)*100);const medals=["🥇","🥈","🥉"];return`<div class="lbrow" style="${id===myPID?"border-color:var(--nmid);background:#EFF6FF":""}"><div style="font-size:11px;font-weight:800;color:var(--muted);width:16px">${medals[i]||i+1}</div><div style="width:22px;height:22px;border-radius:50%;background:${av.bg};color:${av.c};display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800">${p.name.split(" ").map(n=>n[0]).join("").slice(0,2)}</div><div style="flex:1;font-size:11px;font-weight:600">${p.name}</div><span style="font-size:8px;padding:1px 5px;border-radius:10px;background:${rc};color:#fff;font-weight:700">${p.role}</span><div style="width:60px;height:4px;background:var(--border);border-radius:2px;overflow:hidden"><div style="width:${pct}%;height:100%;background:var(--nmid);border-radius:2px"></div></div><div style="font-size:11px;font-weight:700;color:#16a34a;min-width:24px;text-align:right">${p.score}/${tot}</div></div>`;}).join("")}
+    <div style="margin-top:13px;text-align:center"><div style="font-size:12px;font-weight:700;margin-bottom:9px">🏆 ${sorted[0]?.[1]?.name||"—"} wins!</div>
+    <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button class="btn btn-gh" onclick="resetQuiz()"><i class="ti ti-refresh"></i>Play again</button><button class="btn btn-vm" onclick="markDone(1);switchTab(2)">Continue <i class="ti ti-arrow-right"></i></button></div></div>
+    </div></div>`;markDone(1);}
+function resetQuiz(){clearInterval(_tInt);if(myRoom)delete ROOMS[myRoom.code];myRoom=null;myPID="";myAnsQ=null;rIce();}
+
+/* ════════════════════════════════════
+   COMMITMENTS — persisted
+════════════════════════════════════ */
+function rCommit(){
+  const ca=document.getElementById("content-area");
+  const isSM=CU.role==="SM";
+  const sp=getSP();
+  const prevSp=SPRINTS.find(s=>s.id===curSprint-1);
+  const nextSp=SPRINTS.find(s=>s.id===curSprint+1)||SPRINTS[SPRINTS.length-1];
+  const prevSpName=prevSp?.name||"Previous sprint";
+  const nextSpName=nextSp?.name||"Next sprint";
+  // Show commitments from the previous sprint + any rolled into current
+  const allToReview=commitments.filter(c=>c.sprint===curSprint-1||c.rolledTo===curSprint);
+  const done_=allToReview.filter(c=>c.done).length;
+  const missed=allToReview.filter(c=>!c.done&&!c.rolledTo).length;
+  const rolledFwd=allToReview.filter(c=>c.rolledTo&&c.rolledTo>curSprint).length;
+  ca.innerHTML=`<div class="tab-in">
+    <div class="st">${sp?.name||"Sprint "+curSprint} — Commitments Review</div>
+    <div class="ss">Reviewing commitments made in ${prevSpName}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:11px">
+      <div class="mc"><div class="ml">Completed</div><div class="mv dg">${done_}</div></div>
+      <div class="mc"><div class="ml">Missed</div><div class="mv db">${missed}</div></div>
+      <div class="mc"><div class="ml">Rolled fwd</div><div class="mv dw">${rolledFwd}</div></div>
+    </div>
+    ${missed>0?`<div style="background:#FEF3C7;border:1px solid #FDE68A;border-radius:var(--r);padding:8px 11px;margin-bottom:10px;display:flex;align-items:center;gap:6px"><i class="ti ti-alert-triangle" style="color:#D97706;font-size:12px"></i><span style="font-size:11px;font-weight:700;color:#92400E">${missed} commitment${missed>1?"s":""} not yet resolved — mark done, roll forward or discuss</span></div>`:""}
+    ${allToReview.length===0?`<div style="text-align:center;padding:22px;color:var(--muted);font-size:11px;background:var(--s2);border-radius:var(--r)">No commitments recorded for ${prevSpName}. Add one below.</div>`
+    :allToReview.map(c=>{
+      const isRolledFwd=!!c.rolledTo&&c.rolledTo>curSprint;
+      const rolledToName=isRolledFwd?(SPRINTS.find(s=>s.id===c.rolledTo)?.name||"Sprint "+c.rolledTo):"";
+      return`<div class="crow" style="${c.done?"opacity:.78":""}">
+        <div class="ci ${c.done?"ci-d":isRolledFwd?"ci-r":"ci-m"}"><i class="ti ${c.done?"ti-check":isRolledFwd?"ti-arrow-right":"ti-x"}"></i></div>
+        <div style="flex:1">
+          <div style="font-size:11px;font-weight:600;${c.done?"text-decoration:line-through;color:var(--muted)":""}">${c.text}</div>
+          <div style="font-size:9px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:4px;flex-wrap:wrap">
+            <span style="background:var(--s2);padding:1px 6px;border-radius:20px;font-weight:600">${c.owner}</span>
+            ${c.done?`<span style="background:#DCFCE7;color:#166534;padding:1px 6px;border-radius:20px;font-weight:700">✓ Done</span>`:""}
+            ${isRolledFwd?`<span style="background:#FEF3C7;color:#92400E;padding:1px 6px;border-radius:20px;font-weight:700">→ ${rolledToName}</span>`:""}
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+          ${isSM&&!c.done&&!isRolledFwd?`<button class="btn btn-ok" style="font-size:10px;padding:3px 9px" onclick="doneC(${c.id})"><i class="ti ti-check" style="font-size:10px"></i>Mark done</button>`:""}
+          ${isSM&&!c.done&&!isRolledFwd?`<button class="rollbtn" onclick="rollC(${c.id})"><i class="ti ti-arrow-right" style="font-size:8px"></i>Roll → ${nextSpName}</button>`:""}
+          ${isSM&&isRolledFwd?`<button onclick="unrollC(${c.id})" style="display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:20px;background:#EFF6FF;color:#0A4DA6;border:1px solid #BFDBFE;font-size:9px;font-weight:700;cursor:pointer"><i class="ti ti-rotate-counterclockwise" style="font-size:9px"></i>Unroll</button>`:""}
+          ${isSM&&c.done?`<button onclick="undoneC(${c.id})" style="display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:20px;background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;font-size:9px;font-weight:700;cursor:pointer">Undo done</button>`:""}
+        </div>
+      </div>`;}).join("")}
+    ${isSM?`<div class="divider"></div>
+      <div style="font-size:11px;font-weight:700;color:var(--text);margin-bottom:6px">Add commitment for <strong>${sp?.name||"Sprint "+curSprint}</strong></div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <input id="nct" placeholder="New commitment…" style="flex:1;min-width:160px;border:1px solid var(--border);border-radius:var(--r);padding:7px 10px;font-size:11px;font-family:inherit;color:var(--text);outline:none;background:#fff"/>
+        <button class="btn btn-vm" onclick="addC()"><i class="ti ti-plus"></i>Add</button>
+      </div>`:""}
+    ${pfNav("Ice Breaker",1,"Sprint Goals",3)}
+  </div>`;}
+function rollC(id){
+  const c=commitments.find(x=>x.id===id);
+  if(c&&!c.done){
+    c.rolledTo=curSprint+1;
+    const exists=actions.find(a=>a.text===c.text&&a.sprint===curSprint+1);
+    if(!exists)actions.push({id:Date.now(),text:c.text,owner:c.owner,done:false,sprint:curSprint+1,rolledTo:null});
+    saveLS("commitments",commitments);saveLS("actions",actions);
+  }
+  rCommit();}
+function unrollC(id){
+  const c=commitments.find(x=>x.id===id);
+  if(c){
+    const rolledId=c.rolledTo;c.rolledTo=null;
+    const idx=actions.findIndex(a=>a.text===c.text&&a.sprint===rolledId);
+    if(idx>-1)actions.splice(idx,1);
+    saveLS("commitments",commitments);saveLS("actions",actions);
+  }
+  rCommit();}
+function doneC(id){const c=commitments.find(x=>x.id===id);if(c){c.done=true;c.rolledTo=null;saveLS("commitments",commitments);}rCommit();}
+function undoneC(id){const c=commitments.find(x=>x.id===id);if(c){c.done=false;saveLS("commitments",commitments);}rCommit();}
+function addC(){
+  const inp=document.getElementById("nct");
+  if(!inp||!inp.value.trim())return;
+  commitments.push({id:Date.now(),text:inp.value.trim(),owner:CU.name,done:false,sprint:curSprint,rolledTo:null});
+  saveLS("commitments",commitments);inp.value="";rCommit();}
+
+/* ════════════════════════════════════
+   SPRINT GOALS
+════════════════════════════════════ */
+function getGoalUserKey(){
+  // Unique key per user for this sprint — email+sprint combo
+  return (CU.email||CU.name).replace(/\s/g,"_")+"_s"+curSprint;
+}
+function rGoals(){
+  const ca=document.getElementById("content-area");
+  const sp=getSP();
+  const isSM=CU.role==="SM";
+  const team=sp?.team||[];
+  // Total eligible voters = approved team members on this sprint
+  const approvedUsers=USERS.filter(u=>u.status==="approved");
+  const totalEligible=Math.max(team.length, approvedUsers.length, 1);
+
+  const po=[
+    {emoji:"🎯",label:"Yes, fully met",sub:"All goals achieved",color:"#16a34a"},
+    {emoji:"🤔",label:"Partially met",sub:"Some gaps or blockers",color:"#d97706"},
+    {emoji:"😬",label:"Mostly missed",sub:"Significant shortfall",color:"#dc2626"},
+    {emoji:"🚫",label:"Not met",sub:"Goals not achieved this sprint",color:"#7C3AED"},
+  ];
+
+  // Per-user vote map: { userKey: optionIndex }
+  const myKey=getGoalUserKey();
+  const myVote=goalVotes[myKey]??null; // null = not voted yet
+  const hasVoted=myVote!==null;
+
+  // Tally: count how many users voted for each option
+  const tally=[0,0,0,0];
+  Object.values(goalVotes).forEach(v=>{ if(v>=0&&v<=3)tally[v]++; });
+  const totalVoted=tally.reduce((a,b)=>a+b,0);
+  const pctOfTeam=totalEligible>0?Math.round((totalVoted/totalEligible)*100):0;
+
+  // Who voted for what (SM only)
+  const votersByOption=po.map((_,i)=>
+    Object.entries(goalVotes)
+      .filter(([,v])=>v===i)
+      .map(([k])=>k.split("_s"+curSprint)[0].replace(/_/g," "))
+  );
+
+  ca.innerHTML=`<div class="tab-in">
+    <div class="st">Sprint Goals</div>
+    <div class="ss">Did the team meet the sprint goal this sprint?</div>
+
+    <div class="gc">
+      <div style="font-size:10px;font-weight:700;color:var(--nation);margin-bottom:5px;display:flex;align-items:center;gap:5px;text-transform:uppercase;letter-spacing:.05em"><i class="ti ti-target" style="font-size:12px"></i>Primary sprint goal</div>
+      <div style="font-size:12px;color:#1E40AF;line-height:1.65;font-weight:500">${sp?.goal||"No goal recorded."}</div>
+    </div>
+
+    <div class="divider"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:9px">
+      <div>
+        <div class="st" style="margin-bottom:1px">Live team poll</div>
+        <div class="ss">${hasVoted?"Your vote is locked in — results update as teammates vote":"Select one option to cast your vote"}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="text-align:center;padding:6px 12px;background:var(--s2);border-radius:var(--r);border:1px solid var(--border)">
+          <div style="font-size:15px;font-weight:800;color:var(--text)">${totalVoted}<span style="font-size:11px;color:var(--muted);font-weight:500"> / ${totalEligible}</span></div>
+          <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600">Voted</div>
+        </div>
+        <div style="text-align:center;padding:6px 12px;background:var(--s2);border-radius:var(--r);border:1px solid var(--border)">
+          <div style="font-size:15px;font-weight:800;color:var(--text)">${pctOfTeam}%</div>
+          <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600">Turnout</div>
+        </div>
+        ${isSM&&totalVoted>0?`<button class="btn btn-gh" style="font-size:10px;padding:4px 9px" onclick="smResetGoalPoll()"><i class="ti ti-refresh" style="font-size:10px"></i>Reset poll</button>`:""}
+      </div>
+    </div>
+
+    <div style="max-width:480px">
+      ${po.map((o,i)=>{
+        const count=tally[i];
+        const pct=totalVoted>0?Math.round((count/totalVoted)*100):0;
+        const pctOfAll=totalEligible>0?Math.round((count/totalEligible)*100):0;
+        const isMyVote=myVote===i;
+        const voters=votersByOption[i];
+        return`<div class="prow ${isMyVote?"sel-vote":""}" onclick="${hasVoted?"":"castV("+i+")"}" style="border-color:${isMyVote?o.color:"var(--border)"};background:${isMyVote?o.color+"11":"#fff"};cursor:${hasVoted?"default":"pointer"}">
+          <div style="width:28px;height:28px;border-radius:50%;background:${o.color}${isMyVote?"33":"11"};display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">${o.emoji}</div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+              <span style="font-size:11px;font-weight:700;color:var(--text)">${o.label}</span>
+              ${isMyVote?`<span style="font-size:9px;padding:1px 7px;border-radius:20px;background:${o.color};color:#fff;font-weight:700">Your vote</span>`:""}
+            </div>
+            <div style="font-size:10px;color:var(--muted);margin-bottom:4px">${o.sub}</div>
+            ${totalVoted>0?`<div style="display:flex;align-items:center;gap:6px">
+              <div style="flex:1;height:6px;background:var(--s2);border-radius:3px;overflow:hidden;max-width:200px">
+                <div style="width:${pct}%;height:100%;border-radius:3px;background:${o.color};transition:width .5s ease"></div>
+              </div>
+              <span style="font-size:10px;font-weight:700;color:${o.color};min-width:28px">${pct}%</span>
+              <span style="font-size:10px;color:var(--muted)">${count} vote${count!==1?"s":""}</span>
+            </div>`:`<div style="font-size:10px;color:var(--muted)">${hasVoted?"0 votes so far":"Tap to vote"}</div>`}
+            ${isSM&&voters.length>0?`<div style="font-size:9px;color:var(--muted);margin-top:3px;font-style:italic">Voted: ${voters.join(", ")}</div>`:""}
+          </div>
+          ${!hasVoted?`<div style="font-size:11px;color:var(--muted);flex-shrink:0"><i class="ti ti-circle" style="font-size:14px"></i></div>`:""}
+        </div>`;
+      }).join("")}
+
+      ${totalVoted>0&&totalVoted<totalEligible?`
+        <div style="display:flex;align-items:center;gap:6px;padding:7px 10px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:var(--r);margin-top:6px">
+          <i class="ti ti-clock" style="font-size:11px;color:#D97706"></i>
+          <span style="font-size:11px;color:#92400E;font-weight:600">Waiting for ${totalEligible-totalVoted} more teammate${totalEligible-totalVoted!==1?"s":""} to vote</span>
+        </div>`:""}
+
+      ${totalVoted===totalEligible&&totalVoted>0?`
+        <div style="display:flex;align-items:center;gap:6px;padding:7px 10px;background:#DCFCE7;border:1px solid #86EFAC;border-radius:var(--r);margin-top:6px">
+          <i class="ti ti-check" style="font-size:11px;color:#16a34a"></i>
+          <span style="font-size:11px;color:#166534;font-weight:600">All ${totalEligible} teammates have voted!</span>
+        </div>`:""}
+    </div>
+
+    ${pfNav("Commitments",2,"Retro Board",4)}
+  </div>`;}
+
+function castV(i){
+  const myKey=getGoalUserKey();
+  if(goalVotes[myKey]!==undefined){return;} // already voted — no-op
+  goalVotes[myKey]=i;
+  saveLS("goalVotes",goalVotes);
+  rGoals();
+}
+
+function smResetGoalPoll(){
+  if(!confirm("Reset the goal poll? All votes for this sprint will be cleared."))return;
+  // Remove votes for current sprint
+  Object.keys(goalVotes).forEach(k=>{if(k.endsWith("_s"+curSprint))delete goalVotes[k];});
+  saveLS("goalVotes",goalVotes);
+  rGoals();
+}
+
+/* ════════════════════════════════════
+   RETRO BOARD
+════════════════════════════════════ */
+function pfNav(pl,pi,nl,ni){
+  const skipBtn=ni!==null?`<button class="btn btn-gh" style="font-size:10px;padding:4px 9px" onclick="markDone(${curTab});switchTab(${ni})" title="Skip this section"><i class="ti ti-player-skip-forward" style="font-size:10px"></i>Skip</button>`:"";
+  return`<div class="pf-nav"><div>${pi!==null?`<button class="btn btn-sec" onclick="switchTab(${pi})"><i class="ti ti-arrow-left"></i>${pl}</button>`:""}</div><div style="display:flex;gap:6px">${skipBtn}${ni!==null?`<button class="btn btn-vm" onclick="markDone(${curTab});switchTab(${ni})"><i class="ti ti-arrow-right"></i>${nl}</button>`:""}</div></div>`;}
+
+/* ── GOAL POLL: change vote allowed, one option at a time ── */
+function getGoalUserKey(){return(CU.email||CU.name).replace(/\s/g,"_")+"_s"+curSprint;}
+function rGoals(){
+  const ca=document.getElementById("content-area");
+  const sp=getSP();const isSM=CU.role==="SM";const team=sp?.team||[];
+  const approvedUsers=USERS.filter(u=>u.status==="approved");
+  const totalEligible=Math.max(team.length,approvedUsers.length,1);
+  const po=[
+    {emoji:"🎯",label:"Yes, fully met",sub:"All goals achieved",color:"#16a34a"},
+    {emoji:"🤔",label:"Partially met",sub:"Some gaps or blockers",color:"#d97706"},
+    {emoji:"😬",label:"Mostly missed",sub:"Significant shortfall",color:"#dc2626"},
+    {emoji:"🚫",label:"Not met",sub:"Goals not achieved this sprint",color:"#7C3AED"},
+  ];
+  const myKey=getGoalUserKey();
+  const myVote=goalVotes[myKey]??null;
+  const tally=[0,0,0,0];
+  Object.values(goalVotes).forEach(v=>{if(v>=0&&v<=3)tally[v]++;});
+  const totalVoted=tally.reduce((a,b)=>a+b,0);
+  const pctOfTeam=totalEligible>0?Math.round((totalVoted/totalEligible)*100):0;
+  const votersByOption=po.map((_,i)=>Object.entries(goalVotes).filter(([,v])=>v===i).map(([k])=>k.split("_s"+curSprint)[0].replace(/_/g," ")));
+  ca.innerHTML=`<div class="tab-in">
+    <div class="st">Sprint Goals</div><div class="ss">Did the team meet the sprint goal this sprint?</div>
+    <div class="gc"><div style="font-size:10px;font-weight:700;color:var(--nation);margin-bottom:5px;display:flex;align-items:center;gap:5px;text-transform:uppercase;letter-spacing:.05em"><i class="ti ti-target" style="font-size:12px"></i>Primary sprint goal</div><div style="font-size:12px;color:#1E40AF;line-height:1.65;font-weight:500">${sp?.goal||"No goal recorded."}</div></div>
+    <div class="divider"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:9px">
+      <div><div class="st" style="margin-bottom:1px">Live team poll</div><div class="ss">${myVote!==null?"✓ You voted — click another option to change your vote":"Select one option to cast your vote"}</div></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="text-align:center;padding:6px 12px;background:var(--s2);border-radius:var(--r);border:1px solid var(--border)"><div style="font-size:15px;font-weight:800;color:var(--text)">${totalVoted}<span style="font-size:11px;color:var(--muted);font-weight:500"> / ${totalEligible}</span></div><div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600">Voted</div></div>
+        <div style="text-align:center;padding:6px 12px;background:var(--s2);border-radius:var(--r);border:1px solid var(--border)"><div style="font-size:15px;font-weight:800;color:var(--text)">${pctOfTeam}%</div><div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600">Turnout</div></div>
+        ${isSM&&totalVoted>0?`<button class="btn btn-gh" style="font-size:10px;padding:4px 9px" onclick="smResetGoalPoll()"><i class="ti ti-refresh" style="font-size:10px"></i>Reset</button>`:""}
+      </div>
+    </div>
+    <div style="max-width:480px">
+      ${po.map((o,i)=>{
+        const count=tally[i];const pct=totalVoted>0?Math.round((count/totalVoted)*100):0;const isMyVote=myVote===i;
+        const voters=votersByOption[i];
+        return`<div class="prow" onclick="castV(${i})" style="border-color:${isMyVote?o.color:"var(--border)"};background:${isMyVote?o.color+"11":"#fff"};cursor:pointer">
+          <div style="width:28px;height:28px;border-radius:50%;background:${o.color}${isMyVote?"33":"11"};display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">${o.emoji}</div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px"><span style="font-size:11px;font-weight:700;color:var(--text)">${o.label}</span>${isMyVote?`<span style="font-size:9px;padding:1px 7px;border-radius:20px;background:${o.color};color:#fff;font-weight:700">✓ Your vote</span>`:""}</div>
+            <div style="font-size:10px;color:var(--muted);margin-bottom:4px">${o.sub}</div>
+            ${totalVoted>0?`<div style="display:flex;align-items:center;gap:6px"><div style="flex:1;height:6px;background:var(--s2);border-radius:3px;overflow:hidden;max-width:200px"><div style="width:${pct}%;height:100%;border-radius:3px;background:${o.color};transition:width .5s ease"></div></div><span style="font-size:10px;font-weight:700;color:${o.color};min-width:28px">${pct}%</span><span style="font-size:10px;color:var(--muted)">${count} vote${count!==1?"s":""}</span></div>`:`<div style="font-size:10px;color:var(--muted)">Tap to vote</div>`}
+            ${isSM&&voters.length>0?`<div style="font-size:9px;color:var(--muted);margin-top:3px;font-style:italic">Voted: ${voters.join(", ")}</div>`:""}
+          </div>
+        </div>`;}).join("")}
+      ${totalVoted>0&&totalVoted<totalEligible?`<div style="display:flex;align-items:center;gap:6px;padding:7px 10px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:var(--r);margin-top:6px"><i class="ti ti-clock" style="font-size:11px;color:#D97706"></i><span style="font-size:11px;color:#92400E;font-weight:600">Waiting for ${totalEligible-totalVoted} more teammate${totalEligible-totalVoted!==1?"s":""} to vote</span></div>`:""}
+      ${totalVoted>=totalEligible&&totalVoted>0?`<div style="display:flex;align-items:center;gap:6px;padding:7px 10px;background:#DCFCE7;border:1px solid #86EFAC;border-radius:var(--r);margin-top:6px"><i class="ti ti-check" style="font-size:11px;color:#16a34a"></i><span style="font-size:11px;color:#166534;font-weight:600">All ${totalEligible} teammates have voted!</span></div>`:""}
+    </div>
+    ${pfNav("Commitments",2,"Retro Board",4)}</div>`;}
+
+function castV(i){
+  const myKey=getGoalUserKey();
+  // Allow changing vote — remove old vote count if exists, set new
+  goalVotes[myKey]=i;
+  saveLS("goalVotes",goalVotes);rGoals();}
+
+function smResetGoalPoll(){
+  if(!confirm("Reset the goal poll? All votes for Sprint "+curSprint+" will be cleared."))return;
+  Object.keys(goalVotes).forEach(k=>{if(k.endsWith("_s"+curSprint))delete goalVotes[k];});
+  saveLS("goalVotes",goalVotes);rGoals();}
+
+/* ═══════════════ RETRO BOARD (#2 mood totals, #3 radar, #4 confession btn) ═══════════════ */
+// moodVotes per user per sprint
+let moodVotes=loadLS("moodVotes",{}); // {userKey_sN: 1-5}
+function getMoodKey(){return(CU.email||CU.name).replace(/\s/g,"_")+"_s"+curSprint;}
+// radarVotes per user per sprint: {userKey_sN: {quality,process,teamwork,delivery}}
+let radarVotesAll=loadLS("radarVotesAll",{});
+function getRadarKey(){return(CU.email||CU.name).replace(/\s/g,"_")+"_s"+curSprint;}
+
+function rBoardTab(){
+  const ca=document.getElementById("content-area");const isSM=CU.role==="SM";const sp=getSP();const team=sp?.team||[];
+  const colOpts=[{cls:"sy",hex:"#FFF9C4"},{cls:"sp",hex:"#FCE4EC"},{cls:"sb2",hex:"#E3F2FD"},{cls:"sg",hex:"#E8F5E9"},{cls:"so",hex:"#FFF3E0"},{cls:"sla",hex:"#F3E8FF"}];
+  const moodEmojis=["😩","😕","😐","🙂","😄"];const moodLabels=["Rough","Meh","OK","Good","Great!"];
+  const moodKey=getMoodKey();const myMood=moodVotes[moodKey]??null;
+  // Tally all moods this sprint
+  const moodTally=[0,0,0,0,0];
+  Object.entries(moodVotes).forEach(([k,v])=>{if(k.endsWith("_s"+curSprint)&&v>=1&&v<=5)moodTally[v-1]++;});
+  const totalMoods=moodTally.reduce((a,b)=>a+b,0);
+  const avgMood=totalMoods>0?Math.round(moodTally.reduce((a,v,i)=>a+v*(i+1),0)/totalMoods*10)/10:null;
+
+  // Radar: my scores + averages across all voters
+  const radarKey=getRadarKey();
+  const myRadar=radarVotesAll[radarKey]||radarScores;
+  const radarFields=["quality","process","teamwork","delivery"];
+  const radarLabels=["Code Quality","Process & Planning","Teamwork","Delivery & Pace"];
+  const allRadarVotes=Object.entries(radarVotesAll).filter(([k])=>k.endsWith("_s"+curSprint)).map(([,v])=>v);
+  const radarAvg=radarFields.reduce((o,f)=>{
+    const vals=allRadarVotes.map(v=>v[f]).filter(Boolean);
+    o[f]=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length*10)/10:myRadar[f];return o;},{});
+
+  ca.innerHTML=`<div class="tab-in">
+    <div class="card" style="margin-bottom:11px">
+      <div class="ct"><i class="ti ti-mood-happy"></i>Mood check-in — how are you feeling today?${totalMoods>0?`<span style="margin-left:auto;font-size:10px;color:var(--muted)">${totalMoods} vote${totalMoods!==1?"s":""} · avg ${avgMood} ${moodEmojis[Math.round(avgMood)-1]||""}</span>`:""}</div>
+      <div class="mood-grid">${moodEmojis.map((em,i)=>{const cnt=moodTally[i];return`<div class="mood-btn ${myMood===i+1?"selected":""}" onclick="setMoodNew(${i+1})" style="position:relative">
+        <span style="font-size:${myMood===i+1?"26px":"22px"}">${em}</span>
+        <div class="mood-lbl">${moodLabels[i]}</div>
+        ${cnt>0?`<span style="position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;border-radius:8px;background:${myMood===i+1?"var(--vm)":"var(--nation)"};color:#fff;font-size:8px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 3px">${cnt}</span>`:""}
+      </div>`}).join("")}</div>
+      ${myMood!==null?`<div style="text-align:center;font-size:11px;color:var(--muted);margin-top:4px">Your mood: ${moodEmojis[myMood-1]} <strong>${moodLabels[myMood-1]}</strong> · click to change</div>`:`<div style="text-align:center;font-size:11px;color:var(--muted);margin-top:4px">Tap an emoji to vote</div>`}
+    </div>
+    <div class="card" style="margin-bottom:11px">
+      <div class="ct"><i class="ti ti-chart-radar"></i>Sprint health check — your scores ${allRadarVotes.length>0?`<span style="margin-left:auto;font-size:10px;color:var(--muted)">${allRadarVotes.length} teammate${allRadarVotes.length!==1?"s":""} rated · team avg shown</span>`:""}</div>
+      <div class="radar-wrap">
+        <canvas id="radar-canvas" width="165" height="165"></canvas>
+        <div style="flex:1;min-width:200px">
+          ${radarFields.map((k,idx)=>{const myV=myRadar[k]||3;const avgV=radarAvg[k];return`<div class="rslider-row">
+            <div class="rsl"><span>${radarLabels[idx]}</span><div style="display:flex;align-items:center;gap:6px"><span class="rsl-val">${myV}/5</span>${allRadarVotes.length>0?`<span style="font-size:9px;color:var(--muted)">team avg: <strong>${avgV}</strong></span>`:""}</div></div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <button onclick="adjRadar('${k}',-1)" style="width:22px;height:22px;border-radius:50%;border:1px solid var(--border);background:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;color:var(--text)" ${myV<=1?"disabled style='opacity:.3;cursor:default'":""}>−</button>
+              <div style="flex:1;height:6px;background:var(--s2);border-radius:3px;overflow:hidden"><div style="width:${myV/5*100}%;height:100%;background:var(--vm);border-radius:3px;transition:width .2s"></div></div>
+              <button onclick="adjRadar('${k}',1)" style="width:22px;height:22px;border-radius:50%;border:1px solid var(--border);background:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;color:var(--text)" ${myV>=5?"disabled style='opacity:.3;cursor:default'":""}>+</button>
+            </div>
+          </div>`;}).join("")}
+        </div>
+      </div>
+      ${allRadarVotes.length>1?`<div style="font-size:10px;color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px solid var(--border)">Team average across ${allRadarVotes.length} responses · Your scores are shown on the radar in red</div>`:""}
+    </div>
+    <div class="card" style="margin-bottom:11px">
+      <div class="ct"><i class="ti ti-lock"></i>Confessions ${isSM?`<span style="font-size:9px;padding:2px 7px;border-radius:20px;background:#FFF0F3;color:var(--vm);font-weight:700;margin-left:auto">SM — ${confessions.length} submissions</span>`:""}</div>
+      ${isSM?confessions.map((c,i)=>`<div class="confession-card"><div class="confession-text">"${c.text||c}"</div><div style="margin-top:4px"><span class="confession-badge">${c.from||"Anonymous"} · #${i+1}</span><span class="confession-theme">Discuss in retro</span></div></div>`).join(""):`
+        <p style="font-size:11px;color:var(--muted);margin-bottom:9px">Share what's on your mind — choose to show your name or stay anonymous.</p>
+        <textarea id="conf-inp" rows="2" placeholder="What's really on your mind this sprint?" style="width:100%;border:1px solid var(--border);border-radius:var(--r);padding:7px 9px;font-size:11px;font-family:inherit;color:var(--text);outline:none;resize:none;margin-bottom:7px"></textarea>
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+          <span style="font-size:10px;font-weight:600;color:var(--muted)">Post as:</span>
+          <button id="conf-anon-btn" onclick="setConfMode('anon')" class="btn btn-sec" style="font-size:10px;padding:4px 10px;border-color:var(--nation);color:var(--nation)">🎭 Anonymous</button>
+          <button id="conf-named-btn" onclick="setConfMode('named')" class="btn btn-sec" style="font-size:10px;padding:4px 10px">👤 ${CU.name}</button>
+          <button class="btn btn-vm" style="margin-left:auto" onclick="submitConf()"><i class="ti ti-send"></i>Add Confession</button>
+        </div>
+        <div id="conf-sent" style="margin-top:5px;font-size:11px;color:var(--muted)"></div>`}
+    </div>
+    <div class="ct" style="margin-bottom:7px"><i class="ti ti-sticky-note" style="font-size:13px;color:var(--vm)"></i>Retro board — drag, drop, add stickies</div>
+    <div class="mtb">
+      <span style="font-size:10px;font-weight:700;color:var(--muted)">Column:</span>
+      ${MCOLS.map(c=>`<button class="mcbtn ${miroAddCol===c.key?"active":""}" onclick="setMC('${c.key}')" style="color:${c.color};border-color:${c.color};background:${miroAddCol===c.key?c.bg+"80":"transparent"}">${c.label}</button>`).join("")}
+      <div style="width:1px;height:16px;background:var(--border)"></div>
+      ${colOpts.map(c=>`<div class="csw ${stickyCol===c.cls?"active":""}" style="background:${c.hex}" onclick="setSC('${c.cls}')"></div>`).join("")}
+      <button class="mib" onclick="openMI()"><i class="ti ti-plus" style="font-size:10px"></i>Add sticky</button>
+    </div>
+    <div id="miro-board"><div id="mic"></div></div>
+    <div style="font-size:10px;color:var(--muted);margin-top:5px;display:flex;align-items:center;gap:4px"><i class="ti ti-drag-drop" style="font-size:11px"></i>Drag to move · Double-click to edit · × to delete</div>
+    ${pfNav("Sprint Goals",3,"Actions",5)}</div>`;
+  drawRadar(myRadar,radarAvg);initMiro();}
+
+let confMode="anon";
+function setConfMode(m){confMode=m;const ab=document.getElementById("conf-anon-btn"),nb=document.getElementById("conf-named-btn");if(ab&&nb){if(m==="anon"){ab.style.background="var(--nation)";ab.style.color="#fff";nb.style.background="";nb.style.color="";}else{nb.style.background="var(--nation)";nb.style.color="#fff";ab.style.background="";ab.style.color="";}}}
+function submitConf(){const inp=document.getElementById("conf-inp");if(!inp||!inp.value.trim())return;const from=confMode==="named"?CU.name:"Anonymous";confessions.push({text:inp.value.trim(),from});saveLS("confessions",confessions);const sent=document.getElementById("conf-sent");if(sent)sent.innerHTML=`<span style="color:#16a34a;font-weight:600">✓ Submitted as ${from}.</span>`;inp.value="";}
+
+function setMoodNew(v){
+  const key=getMoodKey();moodVotes[key]=v;
+  saveLS("moodVotes",moodVotes);
+  // Also update legacy moodVote for compat
+  moodVote=v;saveLS("moodVote",v);
+  rBoardTab();}
+function adjRadar(k,delta){
+  const key=getRadarKey();
+  if(!radarVotesAll[key])radarVotesAll[key]={...radarScores};
+  radarVotesAll[key][k]=Math.max(1,Math.min(5,(radarVotesAll[key][k]||3)+delta));
+  radarScores[k]=radarVotesAll[key][k];
+  saveLS("radarVotesAll",radarVotesAll);saveLS("radarScores",radarScores);
+  rBoardTab();}
+function setRadar(k,v){adjRadar(k,parseInt(v)-radarScores[k]);}
+function drawRadar(myR,avgR){
+  const canvas=document.getElementById("radar-canvas");if(!canvas)return;const ctx=canvas.getContext("2d");const W=165,H=165,cx=W/2,cy=H/2,r=60;ctx.clearRect(0,0,W,H);
+  const cats=["Quality","Process","Teamwork","Delivery"];
+  const vals=[myR?.quality||3,myR?.process||3,myR?.teamwork||4,myR?.delivery||3];
+  const avgVals=avgR?[avgR.quality||3,avgR.process||3,avgR.teamwork||4,avgR.delivery||3]:null;
+  const angles=cats.map((_,i)=>i*(Math.PI*2/cats.length)-Math.PI/2);
+  for(let l=1;l<=5;l++){ctx.beginPath();ctx.strokeStyle=l===5?"#E2DFEF":"#F0EEF8";ctx.lineWidth=l===5?1:0.5;angles.forEach((a,i)=>{const x=cx+Math.cos(a)*(r*l/5),y=cy+Math.sin(a)*(r*l/5);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});ctx.closePath();ctx.stroke();}
+  angles.forEach(a=>{ctx.beginPath();ctx.strokeStyle="#E2DFEF";ctx.lineWidth=0.5;ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);ctx.stroke();});
+  if(avgVals){ctx.beginPath();ctx.fillStyle="rgba(10,77,166,0.08)";ctx.strokeStyle="#0A4DA6";ctx.lineWidth=1.5;ctx.setLineDash([4,3]);angles.forEach((a,i)=>{const x=cx+Math.cos(a)*(r*avgVals[i]/5),y=cy+Math.sin(a)*(r*avgVals[i]/5);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});ctx.closePath();ctx.fill();ctx.stroke();ctx.setLineDash([]);}
+  ctx.beginPath();ctx.fillStyle="rgba(228,0,59,0.15)";ctx.strokeStyle="#E4003B";ctx.lineWidth=2;
+  angles.forEach((a,i)=>{const x=cx+Math.cos(a)*(r*vals[i]/5),y=cy+Math.sin(a)*(r*vals[i]/5);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});ctx.closePath();ctx.fill();ctx.stroke();
+  angles.forEach((a,i)=>{const x=cx+Math.cos(a)*(r*vals[i]/5),y=cy+Math.sin(a)*(r*vals[i]/5);ctx.beginPath();ctx.fillStyle="#E4003B";ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();});
+  ctx.fillStyle="#7B7499";ctx.font="bold 9px Inter,sans-serif";ctx.textAlign="center";
+  angles.forEach((a,i)=>{const x=cx+Math.cos(a)*(r+14),y=cy+Math.sin(a)*(r+14);ctx.fillText(cats[i],x,y+3);});}
+function setMC(k){miroAddCol=k;rBoardTab();}
+function setSC(c){stickyCol=c;rBoardTab();}
+function initMiro(){
+  const board=document.getElementById("miro-board");const canvas=document.getElementById("mic");if(!board||!canvas)return;
+  const W=board.offsetWidth||800;const cW=W/4;
+  MCOLS.forEach((col,i)=>{const x=cW*i;const lbl=document.createElement("div");lbl.className="mcollabel";lbl.style.left=(x+5)+"px";lbl.style.background=col.bg;lbl.style.color=col.color;lbl.textContent=col.label;board.appendChild(lbl);if(i>0){const div=document.createElement("div");div.className="mcolline";div.style.left=x+"px";board.appendChild(div);}});
+  miroStickies.forEach(s=>renderS(s,board,W));
+  board.addEventListener("click",e=>{if(e.target===board||e.target===canvas){const rect=board.getBoundingClientRect();const x=e.clientX-rect.left-64;const y=e.clientY-rect.top-36;const ci=Math.floor((e.clientX-rect.left)/(W/4));const ck=MCOLS[Math.max(0,Math.min(3,ci))].key;showMI(x,y,ck,board);}});}
+function renderS(s,board,W){
+  if(!board)board=document.getElementById("miro-board");if(!board)return;document.getElementById("ms-"+s.id)?.remove();
+  const W2=board.offsetWidth||800;const cW=W2/4;const ci=MCOLS.findIndex(c=>c.key===s.col);const bx=ci>=0?cW*ci:0;
+  const el=document.createElement("div");el.id="ms-"+s.id;el.className="msticky "+s.color;el.style.left=(bx+s.x)+"px";el.style.top=(s.y+30)+"px";el.style.width=s.w+"px";el.style.minHeight=s.h+"px";el.style.zIndex=10;
+  el.innerHTML=`<button class="ms-del" onclick="delS('${s.id}')">×</button><div class="ms-text">${s.text.replace(/\n/g,"<br/>")}</div><div class="ms-auth">${s.author||""}</div>`;
+  let drag=false,sx,sy,ol,ot;
+  el.addEventListener("mousedown",e=>{if(e.target.classList.contains("ms-del"))return;drag=true;sx=e.clientX;sy=e.clientY;ol=parseInt(el.style.left);ot=parseInt(el.style.top);el.classList.add("dragging");el.style.zIndex=1000;e.preventDefault();});
+  document.addEventListener("mousemove",e=>{if(!drag)return;el.style.left=(ol+e.clientX-sx)+"px";el.style.top=(ot+e.clientY-sy)+"px";e.preventDefault();});
+  document.addEventListener("mouseup",()=>{if(!drag)return;drag=false;el.classList.remove("dragging");el.style.zIndex=10;const b2=document.getElementById("miro-board");const W3=b2?.offsetWidth||800;const nx=parseInt(el.style.left);const ci2=Math.floor(nx/(W3/4));s.col=MCOLS[Math.max(0,Math.min(3,ci2))].key;s.x=nx-ci2*(W3/4);s.y=parseInt(el.style.top)-30;saveLS("miroStickies",miroStickies);});
+  el.addEventListener("dblclick",e=>{if(e.target.classList.contains("ms-del"))return;const td=el.querySelector(".ms-text");if(!td)return;const inp=document.createElement("textarea");inp.value=s.text;inp.style.cssText="width:100%;border:none;background:transparent;font-size:11px;font-family:inherit;outline:none;resize:none;line-height:1.44;color:#1A1A1A";inp.rows=3;td.innerHTML="";td.appendChild(inp);inp.focus();inp.select();inp.addEventListener("blur",()=>{s.text=inp.value;td.innerHTML=s.text.replace(/\n/g,"<br/>");saveLS("miroStickies",miroStickies);});inp.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&!ev.shiftKey){ev.preventDefault();inp.blur();}});});
+  board.appendChild(el);}
+function openMI(){const board=document.getElementById("miro-board");if(!board)return;const W=board.offsetWidth||800;const ci=MCOLS.findIndex(c=>c.key===miroAddCol);const x=(ci*W/4)+(W/4)/2-82;const y=54;showMI(x,y,miroAddCol,board);}
+function showMI(x,y,ck,board){document.getElementById("mib-box")?.remove();const box=document.createElement("div");box.id="mib-box";box.className="mibox";box.style.left=Math.max(4,Math.min(x,board.offsetWidth-170))+"px";box.style.top=Math.max(32,y+30)+"px";const cl=MCOLS.find(c=>c.key===ck)?.label||ck;box.innerHTML=`<div style="font-size:9px;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase">${cl}</div><textarea class="mitxt" id="mi-txt" rows="3" placeholder="Type sticky note…"></textarea><div style="display:flex;gap:4px"><button onclick="confirmMI('${ck}',${x},${y})" style="flex:1;padding:5px;background:var(--nation);color:#fff;border:none;border-radius:6px;font-size:10px;font-weight:700;cursor:pointer">Add</button><button onclick="document.getElementById('mib-box')?.remove()" style="padding:5px 7px;background:#fff;color:var(--muted);border:1px solid var(--border);border-radius:6px;font-size:10px;cursor:pointer">×</button></div>`;board.appendChild(box);setTimeout(()=>document.getElementById("mi-txt")?.focus(),40);}
+function confirmMI(ck,x,y){const text=(document.getElementById("mi-txt")?.value||"").trim();if(!text){document.getElementById("mib-box")?.remove();return;}const author=CU.name;const id="s"+Date.now();const board=document.getElementById("miro-board");const W=board?.offsetWidth||800;const ci=MCOLS.findIndex(c=>c.key===ck);const relX=Math.max(4,x-ci*(W/4));const relY=Math.max(4,y);miroStickies.push({id,col:ck,text,author,color:stickyCol,x:relX,y:relY,w:126,h:72});document.getElementById("mib-box")?.remove();renderS(miroStickies[miroStickies.length-1],board,W);saveLS("miroStickies",miroStickies);}
+function delS(id){document.getElementById("ms-"+id)?.remove();const i=miroStickies.findIndex(s=>s.id===id);if(i>-1)miroStickies.splice(i,1);saveLS("miroStickies",miroStickies);}
+
+/* ═══════════════ ACTIONS — with unroll (#7) ═══════════════ */
+function rActTab(){
+  const ca=document.getElementById("content-area");const curr=actions.filter(a=>a.sprint===curSprint);const rolled=actions.filter(a=>a.rolledTo===curSprint+1);const isSM=CU.role==="SM";const sp=getSP();const team=sp?.team||[];
+  ca.innerHTML=`<div class="tab-in"><div class="st">Actions — ${sp?.name||"Sprint "+curSprint}</div><div class="ss">Assign owners · SM can roll to next sprint or unroll</div>
+    <div style="display:flex;gap:5px;margin-bottom:11px;flex-wrap:wrap">
+      <input id="nat" placeholder="New action point…" style="flex:1;min-width:130px;border:1px solid var(--border);border-radius:var(--r);padding:6px 9px;font-size:11px;font-family:inherit;color:var(--text);outline:none;background:#fff"/>
+      <select id="nao" style="border:1px solid var(--border);border-radius:var(--r);padding:6px 7px;font-size:11px;font-family:inherit;background:#fff;color:var(--text);outline:none">
+        <option value="">Assign owner…</option>${team.map(m=>`<option value="${m}">${m}</option>`).join("")}
+      </select>
+      <button class="btn btn-vm" onclick="addA()"><i class="ti ti-plus"></i>Add</button>
+    </div>
+    <div>${curr.length===0?`<div style="text-align:center;padding:18px;color:var(--muted);font-size:11px">No actions yet — add one above</div>`
+    :curr.map(a=>`<div class="arow"><div class="ach ${a.done?"chk":""}" onclick="togA(${a.id})">${a.done?'<i class="ti ti-check"></i>':""}</div><div style="flex:1"><div class="at ${a.done?"done":""}">${a.text}</div><div style="font-size:9px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:4px;flex-wrap:wrap"><select class="osel" onchange="assA(${a.id},this.value)"><option value="">Assign…</option>${team.map(m=>`<option value="${m}" ${a.owner===m?"selected":""}>${m}</option>`).join("")}</select>${a.rolledTo?`<span style="font-size:9px;padding:2px 7px;border-radius:20px;background:#FEF3C7;color:#92400E;font-weight:700">→ ${SPRINTS.find(s=>s.id===a.rolledTo)?.name||"Sprint "+a.rolledTo}</span>`:""}${a.done?`<span style="font-size:9px;padding:2px 7px;border-radius:20px;background:#DCFCE7;color:#166534;font-weight:700">Done ✓</span>`:""}</div></div><div style="display:flex;gap:3px;align-items:center">${isSM&&!a.done&&!a.rolledTo?`<button class="rollbtn" onclick="rollA(${a.id})"><i class="ti ti-arrow-right" style="font-size:8px"></i>Roll →</button>`:""} ${isSM&&a.rolledTo?`<button onclick="unrollA(${a.id})" style="display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:20px;background:#EFF6FF;color:#0A4DA6;border:1px solid #BFDBFE;font-size:9px;font-weight:700;cursor:pointer"><i class="ti ti-rotate-counterclockwise" style="font-size:8px"></i>Unroll</button>`:""} ${isSM?`<button onclick="delA(${a.id})" style="border:none;background:none;cursor:pointer;color:var(--muted);padding:2px"><i class="ti ti-trash" style="font-size:10px"></i></button>`:""}</div></div>`).join("")}</div>
+    ${rolled.length>0?`<div class="divider"></div><div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:5px">Rolled to ${SPRINTS.find(s=>s.id===curSprint+1)?.name||"Next sprint"}</div>${rolled.map(a=>`<div style="display:flex;align-items:center;gap:6px;padding:6px 9px;background:#FEF3C7;border:1px solid #FDE68A;border-radius:var(--r);margin-bottom:3px;font-size:11px"><i class="ti ti-arrow-right" style="color:#D97706;font-size:11px"></i><span style="flex:1">${a.text}</span><span style="font-size:9px;color:#92400E;font-weight:700">${a.owner}</span>${isSM?`<button onclick="unrollA(${a.id})" style="display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:20px;background:#fff;color:#0A4DA6;border:1px solid #BFDBFE;font-size:9px;font-weight:700;cursor:pointer"><i class="ti ti-rotate-counterclockwise" style="font-size:8px"></i>Unroll</button>`:""}</div>`).join("")}`:""}
+    ${pfNav("Retro Board",4,"Recognition",6)}</div>`;}
+function addA(){const t=document.getElementById("nat")?.value.trim(),o=document.getElementById("nao")?.value;if(!t)return;actions.push({id:Date.now(),text:t,owner:o||"Unassigned",done:false,sprint:curSprint,rolledTo:null});saveLS("actions",actions);rActTab();}
+function togA(id){const a=actions.find(x=>x.id===id);if(a){a.done=!a.done;saveLS("actions",actions);}rActTab();}
+function delA(id){const i=actions.findIndex(x=>x.id===id);if(i>-1)actions.splice(i,1);saveLS("actions",actions);rActTab();}
+function assA(id,o){const a=actions.find(x=>x.id===id);if(a){a.owner=o;saveLS("actions",actions);}}
+function rollA(id){const a=actions.find(x=>x.id===id);if(a){a.rolledTo=curSprint+1;saveLS("actions",actions);}rActTab();}
+function unrollA(id){const a=actions.find(x=>x.id===id);if(a){a.rolledTo=null;saveLS("actions",actions);}rActTab();}
+
+/* ═══════════════ RECOGNITION (#8 star vote, #9 no reason, #10 shoutout+complete+confetti) ═══════════════ */
+function rRecog(){
+  const ca=document.getElementById("content-area");const h=getH(curSprint);const isSM=CU.role==="SM";const sp=getSP();const team=sp?.team||[];
+  // Star votes: {pid:{name,sprint}} per voter; {memberName_sN:{votes,comments}} per nominee
+  const sprintStarKey=(name)=>name.replace(/\s/g,"_")+"_s"+curSprint;
+  const myStarKey=myPID+"_star_s"+curSprint;
+  const myStarVote=starVotes[myStarKey];
+  // Tally per member
+  const memberVotes={};
+  team.forEach(m=>{const k=sprintStarKey(m);memberVotes[m]=starVotes[k]||{votes:0,comments:[]};});
+  const totalSV=Object.values(memberVotes).reduce((a,v)=>a+(v.votes||0),0);
+  const sortedWinners=team.slice().sort((a,b)=>(memberVotes[b].votes||0)-(memberVotes[a].votes||0));
+  const starWinner=totalSV>0?sortedWinners[0]:null;
+
+  ca.innerHTML=`<div class="tab-in">
+    <div class="card" style="margin-bottom:11px">
+      <div class="ct"><i class="ti ti-trophy"></i>Quick wins wall</div>
+      ${quickWins.map(qw=>`<div class="qw-card"><div class="qw-votes"><div class="qw-count">${qw.votes}</div><button class="qw-vote-btn ${qw.voted?"voted":""}" onclick="voteQW(${qw.id})">${qw.voted?"✓":"▲"}</button></div><div style="flex:1"><div style="font-size:12px;color:var(--text);line-height:1.5">${qw.text}</div><div style="font-size:10px;color:var(--muted);margin-top:3px">Nominated by ${qw.nomBy}</div></div></div>`).join("")}
+      <div style="display:flex;gap:6px;margin-top:7px"><input id="qw-inp" placeholder="Nominate a sprint moment…" style="flex:1;border:1px solid var(--border);border-radius:var(--r);padding:6px 9px;font-size:11px;font-family:inherit;color:var(--text);outline:none;background:#fff"/><button class="btn btn-vm" style="font-size:10px;padding:5px 9px" onclick="addQW()"><i class="ti ti-plus"></i>Nominate</button></div>
+    </div>
+
+    <div class="card" style="margin-bottom:11px">
+      <div class="ct"><i class="ti ti-star"></i>⭐ Star of the Sprint
+        <span style="margin-left:auto;font-size:10px;color:var(--muted)">${myStarVote?"✓ You voted for "+myStarVote.name:"Vote anonymously — 1 vote per person"}</span>
+        ${isSM&&totalSV>0?`<button class="btn btn-gh" style="font-size:9px;padding:2px 7px;margin-left:6px" onclick="smResetStarPoll()"><i class="ti ti-refresh" style="font-size:9px"></i>Reset</button>`:""}
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:7px;margin-bottom:9px">
+        ${team.map((member,idx)=>{
+          const av=AVC[idx%AVC.length];const mv=myStarVote?.name===member;const vd=memberVotes[member];const pct=totalSV>0?Math.round((vd.votes/totalSV)*100):0;
+          return`<div style="padding:10px;border:2px solid ${mv?"var(--vm)":vd.votes>0?"#FEF3C7":"var(--border)"};border-radius:var(--rl);background:${mv?"#FFF0F3":vd.votes>0?"#FFFBEB":"#fff"};transition:all .2s">
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:6px">
+              <div style="width:32px;height:32px;border-radius:50%;background:${av.bg};color:${av.c};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0">${member.split(" ").map(n=>n[0]).join("").slice(0,2)}</div>
+              <div style="flex:1"><div style="font-size:11px;font-weight:700">${member}</div>${isSM?`<div style="font-size:10px;color:var(--muted)">${vd.votes} vote${vd.votes!==1?"s":""}</div>`:""}
+              </div>${mv?`<span style="font-size:12px">⭐</span>`:""}
+            </div>
+            ${totalSV>0?`<div style="display:flex;align-items:center;gap:5px;margin-bottom:6px"><div style="flex:1;height:5px;background:var(--s2);border-radius:3px;overflow:hidden"><div style="width:${pct}%;height:100%;background:${mv?"var(--vm)":"var(--nation)"};border-radius:3px"></div></div><span style="font-size:10px;font-weight:700;color:${mv?"var(--vm)":"var(--muted)"}">${pct}%</span></div>`:""}
+            ${isSM&&vd.comments?.length?`<div style="font-size:9px;color:var(--muted);font-style:italic;margin-bottom:5px">"${vd.comments[0]}"</div>`:""}
+            ${!isSM?`<div style="display:flex;gap:4px;flex-wrap:wrap">
+              <input id="sc-${member.replace(/\s/g,'_')}" placeholder="Why? (optional)" style="flex:1;min-width:80px;border:1px solid var(--border);border-radius:20px;padding:4px 8px;font-size:10px;font-family:inherit;color:var(--text);outline:none"/>
+              <button onclick="castStarVote('${member}')" style="padding:4px 10px;border-radius:20px;border:none;background:${mv?"var(--vm)":"var(--s2)"};color:${mv?"#fff":"var(--text)"};font-size:10px;font-weight:700;cursor:pointer">${mv?"✓ Voted":"Vote ⭐"}</button>
+            </div>`:""}
+          </div>`;}).join("")}
+      </div>
+      ${totalSV>0?`<div style="font-size:11px;color:var(--muted);text-align:center">${totalSV} vote${totalSV!==1?"s":""} cast across ${team.length} teammates</div>`:""}
+    </div>
+
+    ${starWinner?`<div class="starcard"><span class="sparkle" style="top:8px;left:14px">✨</span><span class="sparkle" style="top:15px;right:17px">⭐</span><div style="font-size:32px;margin-bottom:5px">🏆</div><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;opacity:.6;margin-bottom:5px">Star of ${sp?.name||"Sprint "+curSprint} · ${h.name} Award</div><div style="font-size:22px;font-weight:800;margin-bottom:4px">${starWinner}</div><div style="font-size:11px;opacity:.7;margin-bottom:6px">${memberVotes[starWinner].votes} vote${memberVotes[starWinner].votes!==1?"s":""} from teammates</div><div style="margin-top:8px;font-size:16px">${h.emoji}</div></div>`:
+    `<div class="starcard"><div style="font-size:32px;margin-bottom:5px">🏆</div><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;opacity:.6;margin-bottom:5px">Star of ${sp?.name||"Sprint "+curSprint} · ${h.name} Award</div><div style="font-size:13px;opacity:.55;margin-bottom:4px">Waiting for votes…</div><div style="font-size:11px;opacity:.5">The winner appears here once votes are cast</div></div>`}
+
+    <div class="st" style="margin-bottom:3px;margin-top:14px">Shoutouts</div><div class="ss">Recognise a teammate publicly</div>
+    ${shoutouts.map((s,i)=>{const a2=AVC[(s.color||0)%AVC.length];return`<div class="shcard"><div class="sav" style="background:${a2.bg};color:${a2.c}">${s.name.split(" ").map(n=>n[0]).join("").slice(0,2)}</div><div style="flex:1"><div style="font-size:12px;font-weight:700">${s.name}</div><div style="font-size:11px;color:var(--muted);margin-top:2px;line-height:1.5">${s.text}</div><div style="font-size:10px;color:var(--subtle);margin-top:2px">— ${s.from}</div></div><span style="font-size:15px">⭐</span></div>`;}).join("")}
+    <div class="card" style="margin-top:4px">
+      <div class="ct"><i class="ti ti-star"></i>Add a shoutout</div>
+      <select id="rn" style="width:100%;margin-bottom:7px;padding:8px 10px;border:1.5px solid var(--border);border-radius:var(--r);font-size:11px;font-family:inherit;background:#fff;color:var(--text);outline:none"><option value="">Who are you recognising? *</option>${team.map(m=>`<option>${m}</option>`).join("")}</select>
+      <textarea id="rt" rows="2" style="width:100%;margin-bottom:7px;padding:8px 10px;border:1.5px solid var(--border);border-radius:var(--r);font-size:11px;font-family:inherit;background:#fff;color:var(--text);outline:none;resize:none" placeholder="What did they do this sprint? *"></textarea>
+      <div style="display:flex;gap:6px;margin-bottom:7px;flex-wrap:wrap">
+        <span style="font-size:10px;font-weight:600;color:var(--muted);align-self:center">From:</span>
+        <button id="sh-me-btn" onclick="setShoutFrom('me')" class="btn btn-sec" style="font-size:10px;padding:4px 10px">👤 ${CU.name}</button>
+        <button id="sh-anon-btn" onclick="setShoutFrom('anon')" class="btn btn-sec" style="font-size:10px;padding:4px 10px">🎭 Anonymous</button>
+      </div>
+      <div id="sh-err" style="display:none;font-size:11px;color:#dc2626;margin-bottom:6px;padding:5px 8px;background:#FEF2F2;border-radius:6px"></div>
+      <button class="btn btn-vm" onclick="addShout()"><i class="ti ti-star"></i>Add shoutout</button>
+    </div>
+
+    <div style="margin-top:16px;display:flex;justify-content:flex-end">
+      ${isSM?`<button class="btn btn-vm" style="padding:10px 22px;font-size:13px;font-weight:800" onclick="completeRetro()">🎉 Complete Sprint Retro</button>`:""}
+    </div>
+    ${pfNav("Actions",5,null,null)}</div>`;markDone(6);}
+
+let shoutFrom="me";
+function setShoutFrom(m){shoutFrom=m;const mb=document.getElementById("sh-me-btn"),ab=document.getElementById("sh-anon-btn");if(mb&&ab){if(m==="me"){mb.style.background="var(--nation)";mb.style.color="#fff";ab.style.background="";ab.style.color="";}else{ab.style.background="var(--nation)";ab.style.color="#fff";mb.style.background="";mb.style.color="";}}}
+function addShout(){
+  const n=document.getElementById("rn")?.value;const t=document.getElementById("rt")?.value.trim();const errEl=document.getElementById("sh-err");
+  if(!n||!t){if(errEl){errEl.style.display="block";errEl.textContent=!n?"Please select who you're recognising.":"Please add a comment about what they did.";} return;}
+  if(errEl)errEl.style.display="none";
+  const from=shoutFrom==="anon"?"Anonymous":CU.name;
+  shoutouts.push({name:n,text:t,from,color:shoutouts.length%AVC.length});
+  saveLS("shoutouts",shoutouts);shoutFrom="me";rRecog();}
+
+function voteQW(id){const qw=quickWins.find(x=>x.id===id);if(!qw||qw.voted)return;qw.voted=true;qw.votes++;saveLS("quickWins",quickWins);rRecog();}
+function addQW(){const inp=document.getElementById("qw-inp");if(!inp||!inp.value.trim())return;quickWins.push({id:Date.now(),text:inp.value.trim(),nomBy:CU.name,votes:0,voted:false});saveLS("quickWins",quickWins);rRecog();}
+
+function castStarVote(member){
+  const myStarKey=myPID+"_star_s"+curSprint;
+  const prev=starVotes[myStarKey];
+  if(prev&&prev.name===member){return;} // clicked same — no change
+  // Remove previous vote from tally
+  if(prev){const pk=member.replace(/\s/g,"_")+"_s"+curSprint;const prevKey=prev.name.replace(/\s/g,"_")+"_s"+curSprint;if(starVotes[prevKey]?.votes>0)starVotes[prevKey].votes--;}
+  const commentKey="sc-"+member.replace(/\s/g,'_');const comment=document.getElementById(commentKey)?.value?.trim()||"";
+  starVotes[myStarKey]={name:member,sprint:curSprint};
+  const mk=member.replace(/\s/g,"_")+"_s"+curSprint;
+  if(!starVotes[mk])starVotes[mk]={votes:0,comments:[]};
+  starVotes[mk].votes++;
+  if(comment&&!starVotes[mk].comments.includes(comment))starVotes[mk].comments.push(comment);
+  saveLS("starVotes",starVotes);rRecog();}
+
+function smResetStarPoll(){
+  if(!confirm("Reset Star of the Sprint votes?"))return;
+  Object.keys(starVotes).forEach(k=>{if(k.includes("_s"+curSprint))delete starVotes[k];});
+  saveLS("starVotes",starVotes);rRecog();}
+
+/* ── CONFETTI + Complete retro ── */
+function completeRetro(){
+  launchConfetti();
+  setTimeout(()=>{
+    const h=getH(curSprint);const sp=getSP();
+    const modal=document.createElement("div");modal.style.cssText="position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px";
+    modal.innerHTML=`<div style="background:linear-gradient(135deg,#1A0A3B,#002169);border-radius:22px;padding:32px;max-width:440px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5)">
+      <div style="font-size:48px;margin-bottom:10px">${h.emoji} 🎉</div>
+      <div style="font-size:22px;font-weight:800;color:#fff;margin-bottom:6px">${sp?.name||"Sprint "+curSprint} Retro Complete!</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.6);margin-bottom:20px">Great work ${sp?.teamName||"team"}! See you next sprint.</div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-sec" onclick="this.closest('div[style*=fixed]').remove();switchTab(0)"><i class="ti ti-layout-dashboard"></i>Dashboard</button>
+        <button class="btn btn-nat" onclick="this.closest('div[style*=fixed]').remove();showConfluenceExport()"><i class="ti ti-upload"></i>Export Notes</button>
+        <button class="btn btn-vm" onclick="this.closest('div[style*=fixed]').remove()">Close</button>
+      </div>
+    </div>`;
+    document.body.appendChild(modal);
+  },600);}
+
+function launchConfetti(){
+  const canvas=document.createElement("canvas");canvas.style.cssText="position:fixed;inset:0;z-index:9400;pointer-events:none;width:100vw;height:100vh";document.body.appendChild(canvas);
+  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  const ctx=canvas.getContext("2d");const pieces=[];const emojis=["🎉","🎊","⭐","🏆","✨","🦾","🛡️","🎯"];const colors=["#E4003B","#0A4DA6","#16a34a","#D97706","#7C3AED","#EC4899"];
+  for(let i=0;i<90;i++)pieces.push({x:Math.random()*canvas.width,y:-20-Math.random()*300,vx:(Math.random()-0.5)*4,vy:2+Math.random()*4,rot:Math.random()*360,vrot:(Math.random()-0.5)*8,emoji:Math.random()>0.5?emojis[Math.floor(Math.random()*emojis.length)]:null,color:colors[Math.floor(Math.random()*colors.length)],size:Math.random()>0.5?12+Math.random()*12:6+Math.random()*8,w:8+Math.random()*16,h:6+Math.random()*10});
+  let frame=0;
+  function draw(){if(frame>240){canvas.remove();return;}ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.rot+=p.vrot;p.vy+=0.06;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
+      if(p.emoji){ctx.font=p.size+"px serif";ctx.fillText(p.emoji,-p.size/2,-p.size/2);}
+      else{ctx.fillStyle=p.color;ctx.globalAlpha=Math.max(0,1-(frame/240));ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);}
+      ctx.restore();});
+    frame++;requestAnimationFrame(draw);}
+  draw();}
+
+/* ════════════════════════════════════
+   CONFLUENCE EXPORT (STUB)
+════════════════════════════════════ */
+function showConfluenceExport(){
+  const sp=getSP();const h=getH(curSprint);const d=getJira(curSprint);const doneA=actions.filter(a=>a.sprint===curSprint&&a.done);const openA=actions.filter(a=>a.sprint===curSprint&&!a.done&&!a.rolledTo);const rolledA=actions.filter(a=>a.sprint===curSprint&&a.rolledTo);
+  const modal=document.createElement("div");modal.style.cssText="position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px";
+  modal.innerHTML=`<div style="background:#fff;border-radius:18px;width:640px;max-width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+    <div style="background:linear-gradient(135deg,#1A0A3B,#002169);border-radius:18px 18px 0 0;padding:16px 20px;display:flex;align-items:center;justify-content:space-between">
+      <div><div style="font-size:15px;font-weight:800;color:#fff">Export to Confluence</div><div style="font-size:11px;color:rgba(255,255,255,.5)">Sprint ${curSprint} retro summary — ready to publish</div></div>
+      <button onclick="this.closest('.conf-modal').remove()" style="border:none;background:rgba(255,255,255,.1);color:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:12px">✕ Close</button>
+    </div>
+    <div class="conf-modal" style="padding:18px">
+      <div class="ib" style="margin-bottom:12px"><i class="ti ti-info-circle"></i><span class="ibt">Preview of the Confluence page that will be created in the Sprint ${curSprint} retro space. In v1.0 this will auto-publish via Confluence API.</span></div>
+      <div class="conf-preview">
+        <div class="conf-h1">Sprint ${curSprint} Retrospective · ${h.name} Theme</div>
+        <div style="margin-top:6px;margin-bottom:8px;font-size:11px;color:var(--muted)">${sp?.dates} · ${sp?.jiraKey} · Facilitated by RetroIQ v0.2</div>
+        <span class="conf-tag">Sprint ${curSprint}</span><span class="conf-tag">${h.name}</span>${sp?.teamName?`<span class="conf-tag">${sp.teamName}</span>`:""}
+        <div class="conf-h2">Sprint Goal</div>
+        <div class="conf-p">${sp?.goal||"No goal recorded."}</div>
+        ${d?`<div class="conf-h2">Sprint Metrics</div>
+        <div class="conf-p">Committed: ${d.committed} SP · Delivered: ${d.delivered||"TBD"} SP · Defects: ${d.defects.total} (${d.defects.critical} critical) · Pass rate: ${d.zephyr.length?Math.round(d.zephyr.reduce((a,z)=>a+z.pass,0)/d.zephyr.reduce((a,z)=>a+z.run,0)*100)+"%":"N/A"}</div>`:""}
+        <div class="conf-h2">Team Mood</div>
+        <div class="conf-p">${moodVote!==null?["😩 Rough","😕 Meh","😐 OK","🙂 Good","😄 Great!"][moodVote-1]:"Not recorded"}</div>
+        <div class="conf-h2">Actions Completed (${doneA.length})</div>
+        ${doneA.map(a=>`<div class="conf-p">✅ ${a.text} — ${a.owner}</div>`).join("")||`<div class="conf-p" style="color:var(--muted)">None completed</div>`}
+        <div class="conf-h2">Open Actions (${openA.length})</div>
+        ${openA.map(a=>`<div class="conf-p">🔲 ${a.text} — ${a.owner}</div>`).join("")||`<div class="conf-p" style="color:var(--muted)">None</div>`}
+        ${rolledA.length?`<div class="conf-h2">Rolled to Sprint ${curSprint+1} (${rolledA.length})</div>${rolledA.map(a=>`<div class="conf-p">→ ${a.text} — ${a.owner}</div>`).join("")}`:""}
+        <div class="conf-h2">Star of the Sprint</div>
+        <div class="conf-p">${Object.entries(starVotes).filter(([k])=>k!==myPID).sort((a,b)=>(b[1].votes||0)-(a[1].votes||0))[0]?.[0]||starOS.name} 🏆</div>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <button class="btn btn-vm" onclick="alert('In v1.0 this will auto-publish via Confluence REST API to the sprint retro space.')"><i class="ti ti-upload"></i>Publish to Confluence (v1.0)</button>
+        <button class="btn btn-sec" onclick="window.print?window.print():alert('Use browser print to save as PDF')"><i class="ti ti-printer"></i>Print / PDF</button>
+        <button class="btn btn-sec" onclick="this.closest('.conf-modal').remove()">Close</button>
+      </div>
+    </div>
+  </div>`;
+  modal.querySelector("button").onclick=()=>modal.remove();
+  modal.onclick=e=>{if(e.target===modal)modal.remove();};
+  document.body.appendChild(modal);
+}
+
+/* ════════════════════════════════════
+   SPRINT TREND DASHBOARD
+════════════════════════════════════ */
+function rTrend(){
+  const tc=document.getElementById("trend-content");if(!tc)return;
+  const doneSprints=SPRINTS.filter(s=>s.status==="done"||s.status==="active");
+  const velData=doneSprints.map(s=>({id:s.id,v:s.vel||0,h:HEROES[s.heroIdx%HEROES.length]}));
+  const maxV=Math.max(...velData.map(d=>d.v),44);
+  const actionStats=doneSprints.map(s=>{const a=actions.filter(x=>x.sprint===s.id);const done=a.filter(x=>x.done).length;const total=a.length||1;return{id:s.id,pct:Math.round((done/total)*100)};});
+  const health=doneSprints.map(s=>({id:s.id,h:STUB_HEALTH[s.id]}));
+  tc.innerHTML=`<div style="max-width:860px;margin:0 auto">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+      <div style="font-size:22px;font-weight:800;color:var(--text)">Sprint Trends</div>
+      <span style="font-size:10px;padding:3px 9px;border-radius:20px;background:var(--nlight);color:var(--nation);font-weight:700">Sprints 12–16</span>
+    </div>
+
+    <div class="trend-chart">
+      <div class="ct"><i class="ti ti-trending-up"></i>Velocity — story points delivered per sprint</div>
+      ${velData.map(d=>`<div class="tbar-row">
+        <div class="tbar-lbl">${d.h.emoji} S${d.id}</div>
+        <div class="tbar-track"><div class="tbar-fill" style="width:${Math.round((d.v/maxV)*100)}%;background:${d.id===16?"#E4003B":d.id===15?"#0A4DA6":"#0A4DA6"}"><span class="tbar-val">${d.v} SP</span></div></div>
+      </div>`).join("")}
+      <div style="font-size:10px;color:var(--muted);margin-top:5px">Average: ${Math.round(velData.reduce((a,d)=>a+d.v,0)/velData.length)} SP · ${SPRINTS.find(s=>s.id===20)?.name||"Sprint 2.0"} ↓${Math.round(((velData[velData.length-1]?.v-velData[velData.length-2]?.v)/(velData[velData.length-2]?.v||1))*-100)}% vs prior</div>
+    </div>
+
+    <div class="sprint-compare">
+      <div class="sc-card">
+      <div class="sc-sprint"><span style="font-size:16px">🛡️</span>${SPRINTS.find(s=>s.id===19)?.name||"Sprint 1.9"} <span style="font-size:9px;padding:1px 7px;border-radius:20px;background:#DCFCE7;color:#166534;font-weight:700">Done</span></div>
+        ${[["Velocity","39 SP","#16a34a"],["Defects","16 total (1 critical)","#d97706"],["Pass rate","90%","#16a34a"],["Actions done","3/4 (75%)","#16a34a"]].map(([l,v,c])=>`<div class="health-row"><div class="health-lbl" style="font-size:11px">${l}</div><div style="flex:1;font-size:11px;font-weight:600;color:${c}">${v}</div></div>`).join("")}
+      </div>
+      <div class="sc-card">
+      <div class="sc-sprint"><span style="font-size:16px">🦾</span>${SPRINTS.find(s=>s.id===20)?.name||"Sprint 2.0"} <span style="font-size:9px;padding:1px 7px;border-radius:20px;background:#FEE2E2;color:#991B1B;font-weight:700">Active</span></div>
+        ${[["Velocity","34 SP","#dc2626"],["Defects","23 total (3 critical)","#dc2626"],["Pass rate","88%","#d97706"],["Actions done","0/4 (0%)","#dc2626"]].map(([l,v,c])=>`<div class="health-row"><div class="health-lbl" style="font-size:11px">${l}</div><div style="flex:1;font-size:11px;font-weight:600;color:${c}">${v}</div></div>`).join("")}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ct"><i class="ti ti-chart-radar"></i>Sprint health — team scores (1–5 scale)</div>
+      ${[["Code Quality","quality","#E4003B"],["Process & Planning","process","#0A4DA6"],["Teamwork","teamwork","#16a34a"],["Delivery","delivery","#D97706"]].map(([label,key,col])=>`
+        <div style="margin-bottom:11px"><div style="font-size:11px;font-weight:600;margin-bottom:5px">${label}</div>
+        <div style="display:flex;gap:6px;align-items:center">
+          ${doneSprints.map(s=>{const v=STUB_HEALTH[s.id]?.[key];const h=HEROES[s.heroIdx%HEROES.length];return v?`<div style="display:flex;flex-direction:column;align-items:center;gap:2px;min-width:36px"><div style="font-size:10px;color:var(--muted)">S${s.id}</div><div style="width:36px;height:36px;border-radius:8px;background:${col}${Math.round((v/5)*255).toString(16).padStart(2,"0")};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff">${v}</div><div style="font-size:9px">${h.emoji}</div></div>`:`<div style="min-width:36px;text-align:center;color:var(--muted);font-size:10px">—</div>`;}).join("")}
+        </div></div>`).join("")}
+    </div>
+
+    <div class="card">
+      <div class="ct"><i class="ti ti-checkbox"></i>Action completion rate — per sprint</div>
+      ${actionStats.map(s=>{const sp2=SPRINTS.find(x=>x.id===s.id);const h2=HEROES[(sp2?.heroIdx||0)%HEROES.length];const col=s.pct>=75?"#16a34a":s.pct>=50?"#d97706":"#dc2626";return`<div class="retro-hist-row"><div class="rh-sprint">${h2.emoji} S${s.id}</div><div class="rh-bar"><div class="rh-fill" style="width:${s.pct}%;background:${col}"></div></div><div class="rh-pct" style="color:${col}">${s.pct}%</div><div class="rh-label">${actions.filter(a=>a.sprint===s.id&&a.done).length}/${actions.filter(a=>a.sprint===s.id).length} actions completed</div></div>`;}).join("")}
+    </div>
+
+    <div class="card">
+      <div class="ct"><i class="ti ti-bug"></i>Defect trend — total per sprint</div>
+      ${doneSprints.map(s=>{const d=STUB_JIRA[s.id];const h2=HEROES[(SPRINTS.find(x=>x.id===s.id)?.heroIdx||0)%HEROES.length];const maxD=25;return`<div class="tbar-row"><div class="tbar-lbl">${h2.emoji} S${s.id}</div><div class="tbar-track"><div class="tbar-fill" style="width:${Math.round((d.defects.total/maxD)*100)}%;background:${d.defects.critical>=3?"#dc2626":d.defects.critical>=2?"#d97706":"#0A4DA6"}"><span class="tbar-val">${d.defects.total} (${d.defects.critical}🔴)</span></div></div></div>`;}).join("")}
+    </div>
+  </div>`;}
+
+/* ════════════════════════════════════
+   WIZARD
+════════════════════════════════════ */
+function openWizard(id){
+  const sp=id?SPRINTS.find(s=>s.id===id):null;
+  wStep=0;
+  wData=sp?{id:sp.id,name:sp.name,dates:sp.dates,goal:sp.goal||"",goalExtra:sp.goalAdditional||"",vel:sp.vel||"",heroIdx:sp.heroIdx,team:[...sp.team],teamName:sp.teamName||"",jiraKey:sp.jiraKey,zephyrCycle:sp.zephyrCycle,quizCount:sp.quizCount,status:sp.status}:{id:Math.max(...SPRINTS.map(s=>s.id))+1,name:"Sprint "+(Math.max(...SPRINTS.map(s=>s.id))+1),dates:"",goal:"",goalExtra:"",vel:"",heroIdx:0,team:[],teamName:"",jiraKey:"",zephyrCycle:"",quizCount:5,status:"upcoming"};
+  document.getElementById("wov").style.display="flex";rWizard();
+}
+function closeWizard(){document.getElementById("wov").style.display="none";}
+function rWizard(){
+  document.getElementById("wbox").innerHTML=`<div class="whdr"><div class="wt">${wData.id&&SPRINTS.find(s=>s.id===wData.id)?"Edit Sprint "+wData.id:"New Sprint Setup"}</div><div class="ws-sub">SM-only · Team name, goals, theme, Jira + Zephyr</div></div>
+    <div class="wsteps">${W_STEPS.map((s,i)=>`<button class="wst ${i===wStep?"active":i<wStep?"wdone":""}" onclick="wGo(${i})">${i<wStep?"✓ ":""}${s}</button>`).join("")}</div>
+    <div class="wbody" id="wbody"></div>
+    <div class="wfooter"><button class="btn btn-sec" onclick="${wStep===0?"closeWizard()":"wPrev()"}"><i class="ti ti-${wStep===0?"x":"arrow-left"}"></i>${wStep===0?"Cancel":"Back"}</button><button class="btn btn-vm" onclick="${wStep===W_STEPS.length-1?"wSave()":"wNext()"}"><i class="ti ti-${wStep===W_STEPS.length-1?"check":"arrow-right"}"></i>${wStep===W_STEPS.length-1?"Save Sprint":"Next"}</button></div>`;
+  rWStep();
+}
+function wGo(i){wStep=i;rWizard();}
+function wCollect(){
+  if(wStep===0){["wn","wd","wg","wge","wv","wtn"].forEach(id=>{const el=document.getElementById(id);if(el){const map={wn:"name",wd:"dates",wg:"goal",wge:"goalExtra",wv:"vel",wtn:"teamName"};wData[map[id]]=el.value;}});}
+  if(wStep===2){wData.quizCount=parseInt(document.getElementById("wqc")?.value||5);}
+  if(wStep===3){["wjk","wzc"].forEach(id=>{const el=document.getElementById(id);if(el){const map={wjk:"jiraKey",wzc:"zephyrCycle"};wData[map[id]]=el.value;}});}
+}
+function wNext(){wCollect();wStep=Math.min(wStep+1,W_STEPS.length-1);rWizard();}
+function wPrev(){wStep=Math.max(wStep-1,0);rWizard();}
+function rWStep(){
+  const wb=document.getElementById("wbody");if(!wb)return;
+  if(wStep===0){wb.innerHTML=`<div class="wr2"><div class="wfield"><label class="wlbl">Sprint name</label><input class="wi" id="wn" value="${wData.name}"/></div><div class="wfield"><label class="wlbl">Dates</label><input class="wi" id="wd" value="${wData.dates}" placeholder="e.g. 23 Jun–4 Jul"/></div></div><div class="wfield"><label class="wlbl">Team name (shown in top bar)</label><input class="wi" id="wtn" value="${wData.teamName}" placeholder="e.g. Phoenix Squad, Team Alpha…"/></div><div class="wfield"><label class="wlbl">Primary sprint goal</label><textarea class="wi" id="wg" rows="2" style="resize:none">${wData.goal}</textarea></div><div class="wr2"><div class="wfield"><label class="wlbl">Additional goals</label><textarea class="wi" id="wge" rows="2" style="resize:none">${wData.goalExtra||""}</textarea></div><div class="wfield"><label class="wlbl">Velocity target (SP)</label><input class="wi" id="wv" value="${wData.vel||""}" type="number" placeholder="40"/></div></div>`;}
+  else if(wStep===1){const all=["Priya K.","James T.","Sarah M.","Dev R.","Aisha B.","Tom W.","Mei L.","Alex J.","Sam P.","Jordan S."];wb.innerHTML=`<div class="wfield"><label class="wlbl">Team members</label><div class="mchips" id="mch">${wData.team.map(m=>`<div class="mchip">${m}<button onclick="rmM('${m}')">×</button></div>`).join("")}</div></div><div class="wfield" style="margin-top:9px"><label class="wlbl">Quick add</label><div style="display:flex;flex-wrap:wrap;gap:5px">${all.filter(m=>!wData.team.includes(m)).map(m=>`<button onclick="addM('${m}')" style="padding:3px 8px;border:1px solid var(--border);border-radius:20px;font-size:10px;font-weight:600;cursor:pointer;background:#fff;color:var(--text)">${m}</button>`).join("")}</div></div><div class="wfield" style="margin-top:9px"><label class="wlbl">Add custom</label><div style="display:flex;gap:5px"><input class="wi" id="cmt" placeholder="Full name" style="flex:1"/><button class="btn btn-vm" style="font-size:10px;padding:4px 8px" onclick="addCM()"><i class="ti ti-plus"></i>Add</button></div></div>`;}
+  else if(wStep===2){wb.innerHTML=`<div class="wfield"><label class="wlbl">Sprint retro theme</label><p style="font-size:11px;color:var(--muted);margin-bottom:8px">SM sets a unique theme per sprint — visuals, quiz questions and leaderboard branding all match. Example: Avengers-themed sprints give each sprint a hero identity (Iron Man, Thor, Hulk...) with matching questions and crown awards.</p><div class="hpicker">${HEROES.map((h,i)=>`<div class="hpick ${wData.heroIdx===i?"active":""}" onclick="setHero(${i})"><span class="hpe">${h.emoji}</span><div class="hpn">${h.name}</div></div>`).join("")}</div></div><div class="wfield" style="margin-top:10px"><label class="wlbl">Quiz questions</label><select class="wi" id="wqc" style="cursor:pointer"><option value="3" ${wData.quizCount===3?"selected":""}>3 questions</option><option value="5" ${wData.quizCount===5?"selected":""}>5 questions</option><option value="7" ${wData.quizCount===7?"selected":""}>7 questions</option></select></div>`;}
+  else if(wStep===3){wb.innerHTML=`<div class="ib"><i class="ti ti-info-circle"></i><span class="ibt">These keys connect RetroIQ to your Jira project and Zephyr test cycles. In v0.2 they resolve to the stub data layer.</span></div><div class="wr2"><div class="wfield"><label class="wlbl">Jira project key</label><input class="wi" id="wjk" value="${wData.jiraKey}" placeholder="VM-S17"/></div><div class="wfield"><label class="wlbl">Zephyr cycle name</label><input class="wi" id="wzc" value="${wData.zephyrCycle}" placeholder="S17 Regression"/></div></div><div class="wfield"><label class="wlbl">Sprint status</label><div style="display:flex;gap:6px">${["upcoming","active","done"].map(s=>`<button onclick="wData.status='${s}';rWStep()" style="padding:5px 12px;border-radius:20px;border:1.5px solid ${wData.status===s?"var(--nation)":"var(--border)"};background:${wData.status===s?"var(--nlight)":"#fff"};color:${wData.status===s?"var(--nation)":"var(--muted)"};font-size:11px;font-weight:700;cursor:pointer">${s}</button>`).join("")}</div></div>`;}
+  else if(wStep===4){const h=HEROES[wData.heroIdx];wb.innerHTML=`<div style="background:linear-gradient(135deg,${h.color}22,${h.bg});border-radius:var(--rl);padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px"><div style="font-size:32px">${h.emoji}</div><div><div style="font-size:14px;font-weight:800;color:${h.color}">${wData.name}${wData.teamName?" · "+wData.teamName:""}</div><div style="font-size:11px;color:${h.color};opacity:.8">${h.name} theme · ${wData.dates}</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">${[["Goal",wData.goal?.slice(0,55)+(wData.goal?.length>55?"…":"")],["Team name",wData.teamName||"Not set"],["Team size",wData.team.length+" members"],["Velocity target",wData.vel?wData.vel+" SP":"Not set"],["Quiz questions",wData.quizCount],["Jira key",wData.jiraKey||"Not set"],["Zephyr cycle",wData.zephyrCycle||"Not set"],["Status",wData.status]].map(([k,v])=>`<div style="background:var(--s2);border-radius:var(--r);padding:8px"><div style="font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:2px">${k}</div><div style="font-size:11px;font-weight:600;color:var(--text)">${v||"—"}</div></div>`).join("")}</div>`;}
+}
+function setHero(i){wData.heroIdx=i;rWStep();}
+function addM(m){if(!wData.team.includes(m))wData.team.push(m);rWStep();}
+function rmM(m){wData.team=wData.team.filter(x=>x!==m);rWStep();}
+function addCM(){const inp=document.getElementById("cmt");if(!inp||!inp.value.trim())return;addM(inp.value.trim());inp.value="";}
+function wSave(){
+  wCollect();
+  const idx=SPRINTS.findIndex(s=>s.id===wData.id);
+  const entry={id:wData.id,name:wData.name,dates:wData.dates,goal:wData.goal,goalAdditional:wData.goalExtra,vel:parseInt(wData.vel)||null,status:wData.status,heroIdx:wData.heroIdx,jiraKey:wData.jiraKey,zephyrCycle:wData.zephyrCycle,team:wData.team,teamName:wData.teamName,quizCount:wData.quizCount};
+  if(idx>=0)SPRINTS[idx]=entry;else SPRINTS.push(entry);
+  closeWizard();rSprintList();updateTeamDisplay();
+  if(curSprint===wData.id)rContent();
+  alert(`✓ Sprint ${wData.id} saved!`);
+}
+
+/* ════════════════════════════════════
+   ABOUT PAGE
+════════════════════════════════════ */
+function rAbout(){
+  document.getElementById("about-content").innerHTML=`
+    <div class="about-hero">
+      <div><h1 style="font-size:22px;font-weight:800;margin-bottom:4px;letter-spacing:-.3px;color:#fff">RetroIQ <span style="font-size:13px;opacity:.6;font-weight:600">v0.2</span></h1>
+      <p style="font-size:11px;opacity:.65;margin-bottom:12px;color:#fff">AI Sprint Retrospective Platform · BlueBolt Hackathon 2025 · Cognizant Innovation</p>
+      <div><span class="about-tag">Zero licence cost</span><span class="about-tag">In-house built</span><span class="about-tag">Jira + Zephyr native</span><span class="about-tag">VM Azure hosted</span><span class="about-tag">localStorage persistence</span><span class="about-tag">BroadcastChannel sync</span></div></div>
+      <div style="font-size:48px;line-height:1">⚡</div>
+    </div>
+    <div style="font-size:14px;font-weight:700;margin-bottom:11px;color:var(--text)">12 Features</div>
+    <div class="feat-grid">
+      ${[
+        {icon:"🤖",bg:"#EFF6FF",title:"AI Sprint Analysis",desc:"Calls Anthropic API with real sprint data. Surfaces anomalies, root causes and generates targeted retro questions automatically."},
+        {icon:"🎨",bg:"#EDE9FE",title:"Custom Sprint Themes",desc:"SM sets a unique retro theme per sprint — visuals, quiz questions and leaderboard branding all match. Avengers heroes as example themes."},
+        {icon:"🎮",bg:"#FEF3C7",title:"Multiplayer Sprint Quiz",desc:"SM creates room code. Team joins in any browser tab. BroadcastChannel API syncs quiz state across tabs in real time."},
+        {icon:"🖊",bg:"#DCFCE7",title:"Interactive Retro Board",desc:"Free-form drag-and-drop sticky notes. 4 columns, 6 colours, inline editing. State persisted to localStorage across sessions."},
+        {icon:"🔄",bg:"#FEE2E2",title:"SM Rollover Controls",desc:"One-click rollover of incomplete actions or commitments to next sprint with full tracking. Persisted to localStorage."},
+        {icon:"⚙️",bg:"#E0F2FE",title:"Sprint Setup Wizard",desc:"5-step SM wizard: team name, sprint info, goals, members, retro theme, Jira project key and Zephyr cycle — per sprint."},
+        {icon:"😊",bg:"#FFF9C4",title:"Mood Check-In",desc:"Team rates energy on 1–5 emoji scale. SM tracks mood trends across sprints. Vote persisted per session."},
+        {icon:"🤫",bg:"#F3E8FF",title:"Anonymous Confessions",desc:"Team submits anonymous frustrations. Only SM sees individual submissions. State persisted to localStorage."},
+        {icon:"📊",bg:"#DCFCE7",title:"Sprint Health Radar",desc:"Interactive canvas radar chart — team rates quality, process, teamwork and delivery. Scores persisted."},
+        {icon:"🏆",bg:"#FEF3C7",title:"Quick Wins Wall",desc:"Team nominates best sprint moments. Public upvote selects the winner. Vote state persisted."},
+        {icon:"⭐",bg:"#EDE9FE",title:"Star of the Sprint",desc:"Anonymous voting poll — votes and comments SM-only. Final result shown to all once votes are cast."},
+        {icon:"🔐",bg:"#F0FDF4",title:"SSO Login + Session Restore",desc:"VM, Nationwide, Google, Microsoft SSO UI. Session saved to localStorage — name and role restored on next visit."},
+      ].map(f=>`<div class="feat-card"><div class="feat-icon" style="background:${f.bg}">${f.icon}</div><div class="feat-title">${f.title}</div><div class="feat-desc">${f.desc}</div></div>`).join("")}
+    </div>
+    <div class="card">
+      <div class="ct"><i class="ti ti-list-numbered"></i>The 7-step retro flow</div>
+      ${[
+        {n:1,c:"#3B82F6",t:"Dashboard",d:"Sprint data auto-loads from stub Jira + Zephyr layer. AI generates insight report via Anthropic API. Zero manual prep."},
+        {n:2,c:"#8B5CF6",t:"Ice Breaker",d:"SM creates room code. Team joins in any browser tab. BroadcastChannel syncs quiz state. Live leaderboard with role crowns."},
+        {n:3,c:"#F59E0B",t:"Sprint Commitments Review",d:"Previous commitments reviewed — SM marks done or rolls to Sprint N+1 with one click. State persisted."},
+        {n:4,c:"#16a34a",t:"Sprint Goals",d:"Sprint goal reviewed. Team votes live. Results visible to everyone. Votes persisted."},
+        {n:5,c:"#E4003B",t:"Retro Board",d:"Mood check-in. Anonymous confessions. Health radar. Drag-and-drop sticky board. All state persisted to localStorage."},
+        {n:6,c:"#0891B2",t:"Actions",d:"Actions assigned live. SM rolls incomplete to next sprint. Full sprint action history tracked."},
+        {n:7,c:"#D97706",t:"Recognition",d:"Quick Wins vote. Star of Sprint anonymous poll. Confluence export preview. Retro ends on a high."},
+      ].map(s=>`<div class="how-row"><div class="how-num" style="background:${s.c}">${s.n}</div><div><div style="font-size:12px;font-weight:700;margin-bottom:2px">${s.t}</div><div style="font-size:11px;color:var(--muted);line-height:1.5">${s.d}</div></div></div>`).join("")}
+    </div>
+    <div class="card">
+      <div class="ct"><i class="ti ti-cloud"></i>Technical architecture — VM Azure deployment</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        ${[["Frontend","React / HTML5 — single self-contained web app"],["Hosting","VM Azure App Service — Cognizant internal"],["Authentication","OAuth 2.0 / SAML SSO — VM, Nationwide, Google, Microsoft"],["Sprint Data","Jira REST API + MCP (v0.2: configurable stub layer)"],["Test Data","Zephyr Scale API (v0.2: stub data service)"],["AI Analysis","Anthropic API — live in v0.2"],["Real-time Sync","BroadcastChannel API (cross-tab) → WebSocket (v0.3)"],["Persistence","localStorage (v0.2) → Azure DB (v0.3)"],["Export","Confluence API stub (v0.2) → auto-publish (v1.0)"],["Mobile","Responsive layout — 375px+ supported in v0.2"]].map(([k,v])=>`<div style="background:var(--s2);border-radius:var(--r);padding:9px"><div style="font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:2px">${k}</div><div style="font-size:11px;color:var(--text)">${v}</div></div>`).join("")}
+      </div>
+    </div>
+    <div style="background:linear-gradient(135deg,#1A0A3B,#002169);border-radius:var(--rxl);padding:18px 22px;color:#fff;text-align:center">
+      <div style="font-size:20px;margin-bottom:6px">⚡ Try the retro board</div>
+      <div style="font-size:11px;opacity:.65;margin-bottom:12px">Login as SM to unlock sprint setup, quiz controls, SM-only views and wizard</div>
+      <button class="btn btn-vm" onclick="showView('board')" style="font-size:12px;padding:9px 18px"><i class="ti ti-rocket"></i>Go to Retro Board</button>
+    </div>
+  `;}
+
+init();
+</script>
+</body>
+</html>

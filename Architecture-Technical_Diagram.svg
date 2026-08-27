@@ -1,0 +1,82 @@
+<svg width="680" height="490" viewBox="0 0 680 490" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>RetroIQ Technical Architecture</title>
+<desc>Component and integration architecture showing browser clients, Azure App Service, Azure AD, Cosmos DB, WebSocket, Jira, Zephyr, and Anthropic API</desc>
+<style>
+  svg { font-family: Arial, Helvetica, sans-serif; background: #ffffff; }
+  .th { font-size: 13px; font-weight: 700; fill: #1A1A2E; }
+  .ts { font-size: 11px; font-weight: 400; fill: #555577; }
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<!-- Browser tier -->
+<rect x="40" y="40" width="600" height="62" rx="10" fill="#F4F3F8" stroke="#C8C8D0" stroke-width="1"/>
+<text class="th" x="340" y="63" text-anchor="middle">Browser clients</text>
+<text class="ts" x="340" y="82" text-anchor="middle">SM · QA · DEV · PO · BA — any modern browser, no install required</text>
+<!-- Arrows down -->
+<line x1="200" y1="102" x2="200" y2="130" stroke="#aaa" stroke-width="0.8" marker-end="url(#arrow)"/>
+<line x1="340" y1="102" x2="340" y2="130" stroke="#aaa" stroke-width="0.8" marker-end="url(#arrow)"/>
+<line x1="480" y1="102" x2="480" y2="130" stroke="#aaa" stroke-width="0.8" marker-end="url(#arrow)"/>
+<!-- Azure container -->
+<rect x="40" y="130" width="600" height="200" rx="12" fill="none" stroke="#0078D4" stroke-width="1" stroke-dasharray="6 3"/>
+<text class="ts" x="58" y="150" fill="#0078D4" font-weight="700">Azure App Service — Cognizant internal</text>
+<!-- RetroIQ App -->
+<rect x="60" y="158" width="165" height="68" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1"/>
+<text class="th" x="142" y="181" text-anchor="middle" fill="#4C1D95">RetroIQ app</text>
+<text class="ts" x="142" y="197" text-anchor="middle" fill="#6D28D9">HTML5 / vanilla JS</text>
+<text class="ts" x="142" y="213" text-anchor="middle" fill="#6D28D9">Single file · no build</text>
+<!-- Node.js API -->
+<rect x="258" y="158" width="165" height="68" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="1"/>
+<text class="th" x="340" y="181" text-anchor="middle" fill="#0F766E">Node.js API</text>
+<text class="ts" x="340" y="197" text-anchor="middle" fill="#0F766E">Express REST</text>
+<text class="ts" x="340" y="213" text-anchor="middle" fill="#0F766E">Auth · data · proxy</text>
+<!-- Socket.io -->
+<rect x="456" y="158" width="165" height="68" rx="8" fill="#FFF1F0" stroke="#E5534B" stroke-width="1"/>
+<text class="th" x="538" y="181" text-anchor="middle" fill="#C0392B">Socket.io</text>
+<text class="ts" x="538" y="197" text-anchor="middle" fill="#C0392B">WebSocket server</text>
+<text class="ts" x="538" y="213" text-anchor="middle" fill="#C0392B">Live sync (v0.3)</text>
+<!-- Horizontal arrows -->
+<line x1="225" y1="192" x2="256" y2="192" stroke="#aaa" stroke-width="0.8" marker-end="url(#arrow)"/>
+<line x1="423" y1="192" x2="454" y2="192" stroke="#aaa" stroke-width="0.8" marker-end="url(#arrow)"/>
+<!-- Azure AD -->
+<rect x="60" y="252" width="165" height="56" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1"/>
+<text class="th" x="142" y="274" text-anchor="middle" fill="#1E40AF">Azure AD SSO</text>
+<text class="ts" x="142" y="291" text-anchor="middle" fill="#1E40AF">OAuth 2.0 / SAML</text>
+<!-- Cosmos DB -->
+<rect x="258" y="252" width="165" height="56" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="1"/>
+<text class="th" x="340" y="274" text-anchor="middle" fill="#0F766E">Cosmos DB</text>
+<text class="ts" x="340" y="291" text-anchor="middle" fill="#0F766E">Votes · stickies · actions</text>
+<!-- Confluence -->
+<rect x="456" y="252" width="165" height="56" rx="8" fill="#F4F3F8" stroke="#B8B2D0" stroke-width="1"/>
+<text class="th" x="538" y="274" text-anchor="middle">Confluence API</text>
+<text class="ts" x="538" y="291" text-anchor="middle">Export (v1.0 roadmap)</text>
+<!-- Arrows to services -->
+<line x1="142" y1="226" x2="142" y2="250" stroke="#aaa" stroke-width="0.8" marker-end="url(#arrow)"/>
+<line x1="340" y1="226" x2="340" y2="250" stroke="#aaa" stroke-width="0.8" marker-end="url(#arrow)"/>
+<line x1="538" y1="226" x2="538" y2="250" stroke="#aaa" stroke-width="0.8" marker-end="url(#arrow)"/>
+<!-- Arrows out of Azure -->
+<line x1="142" y1="330" x2="142" y2="396" stroke="#aaa" stroke-width="0.8" marker-end="url(#arrow)"/>
+<line x1="340" y1="330" x2="340" y2="396" stroke="#aaa" stroke-width="0.8" marker-end="url(#arrow)"/>
+<line x1="538" y1="330" x2="538" y2="396" stroke="#aaa" stroke-width="0.8" marker-end="url(#arrow)"/>
+<!-- External label -->
+<text class="ts" x="340" y="390" text-anchor="middle" font-weight="700">External integrations</text>
+<!-- Jira -->
+<rect x="60" y="400" width="165" height="66" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1"/>
+<text class="th" x="142" y="422" text-anchor="middle" fill="#1E40AF">Jira REST API</text>
+<text class="ts" x="142" y="438" text-anchor="middle" fill="#1E40AF">Stories · defects</text>
+<text class="ts" x="142" y="454" text-anchor="middle" fill="#1E40AF">velocity · sprint data</text>
+<!-- Anthropic -->
+<rect x="258" y="400" width="165" height="66" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1"/>
+<text class="th" x="340" y="422" text-anchor="middle" fill="#4C1D95">Anthropic API</text>
+<text class="ts" x="340" y="438" text-anchor="middle" fill="#6D28D9">Sprint insights</text>
+<text class="ts" x="340" y="454" text-anchor="middle" fill="#6D28D9">Anomaly detection · LIVE</text>
+<!-- Zephyr -->
+<rect x="456" y="400" width="165" height="66" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+<text class="th" x="538" y="422" text-anchor="middle" fill="#065F46">Zephyr Scale API</text>
+<text class="ts" x="538" y="438" text-anchor="middle" fill="#065F46">Test cycles</text>
+<text class="ts" x="538" y="454" text-anchor="middle" fill="#065F46">Pass / fail rates</text>
+
+
+</svg>

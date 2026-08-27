@@ -1,0 +1,160 @@
+<svg width="680" height="736" viewBox="0 0 680 736" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Sprint Retrospective Session Flow</title>
+<desc>7-step retro session flow from SM login through dashboard, ice breaker, commitments, goals, retro board, actions and recognition</desc>
+<style>
+  svg { font-family: Arial, Helvetica, sans-serif; background: #FAFAFA; }
+  .label-main  { font-size: 14px; font-weight: 700; }
+  .label-sub   { font-size: 11px; font-weight: 400; }
+  .chip-text   { font-size: 10px; font-weight: 600; }
+  .num         { font-size: 13px; font-weight: 800; fill: #fff; }
+  .header-title{ font-size: 18px; font-weight: 800; }
+  .header-sub  { font-size: 11px; font-weight: 400; }
+</style>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M2 2L8 5L2 8" fill="none" stroke="#C0B8D8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<!-- ── PAGE HEADER ── -->
+<rect x="0" y="0" width="680" height="56" rx="0" fill="#1A0A3B"/>
+<rect x="24" y="14" width="34" height="26" rx="7" fill="#E4003B"/>
+<text font-family="Arial" font-size="11" font-weight="900" fill="#fff" x="41" y="32" text-anchor="middle">RIQ</text>
+<text class="header-title" fill="#fff" x="68" y="34" font-family="Arial">Sprint Retrospective — Session Flow</text>
+<text class="header-sub" fill="#AAAACC" x="68" y="49" font-family="Arial">7-step guided flow · SM facilitates · Team participates together</text>
+
+<!-- ── START NODE ── -->
+<rect x="230" y="76" width="220" height="38" rx="19" fill="#fff" stroke="#C0B8D8" stroke-width="1.5"/>
+<text class="label-main" fill="#1A0A3B" x="340" y="100" text-anchor="middle" font-family="Arial">SM opens RetroIQ</text>
+
+<line x1="340" y1="114" x2="340" y2="130" stroke="#C0B8D8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+<!-- ── LOGIN NODE ── -->
+<rect x="200" y="130" width="280" height="50" rx="10" fill="#F4F3F8" stroke="#B8B2D0" stroke-width="1.5"/>
+<text class="label-main" fill="#1A0A3B" x="340" y="151" text-anchor="middle" font-family="Arial">Cognizant SSO login</text>
+<text class="label-sub" fill="#7B7499" x="340" y="169" text-anchor="middle" font-family="Arial">Team joins · each selects their role</text>
+
+<line x1="340" y1="180" x2="340" y2="196" stroke="#C0B8D8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+<!-- ═══════════════════════════════════════════
+     STEP CARDS  — each card: 70px tall, 14px gap
+     Card top starts at y, inner content at y+10
+     Left block  x=30..190  (160px wide)
+     Divider     x=196
+     Right block x=204..648 (444px wide)
+═══════════════════════════════════════════ -->
+
+<!-- ── STEP 1 — Dashboard ── -->
+<rect x="24" y="196" width="632" height="72" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<!-- number badge -->
+<circle cx="58" cy="232" r="16" fill="#1D4ED8"/>
+<text class="num" x="58" y="237" text-anchor="middle" font-family="Arial">1</text>
+<!-- left label -->
+<text class="label-main" fill="#1E40AF" x="84" y="225" font-family="Arial">Dashboard</text>
+<text class="label-sub" fill="#3B82F6" x="84" y="243" font-family="Arial">Sprint data</text>
+<!-- vertical divider -->
+<line x1="186" y1="206" x2="186" y2="258" stroke="#1D4ED8" stroke-width="0.5" stroke-opacity="0.25"/>
+<!-- right chips row 1 -->
+<rect x="196" y="208" width="96" height="20" rx="10" fill="#DBEAFE"/><text class="chip-text" fill="#1E40AF" x="244" y="222" text-anchor="middle" font-family="Arial">Jira stories</text>
+<rect x="300" y="208" width="118" height="20" rx="10" fill="#DBEAFE"/><text class="chip-text" fill="#1E40AF" x="359" y="222" text-anchor="middle" font-family="Arial">Zephyr test cycles</text>
+<rect x="426" y="208" width="76" height="20" rx="10" fill="#DBEAFE"/><text class="chip-text" fill="#1E40AF" x="464" y="222" text-anchor="middle" font-family="Arial">Velocity</text>
+<rect x="510" y="208" width="70" height="20" rx="10" fill="#DBEAFE"/><text class="chip-text" fill="#1E40AF" x="545" y="222" text-anchor="middle" font-family="Arial">Defects</text>
+<!-- right chips row 2 -->
+<rect x="196" y="234" width="104" height="20" rx="10" fill="#C7D7FE"/><text class="chip-text" fill="#1E3A8A" x="248" y="248" text-anchor="middle" font-family="Arial">AI insight loads</text>
+<rect x="308" y="234" width="130" height="20" rx="10" fill="#C7D7FE"/><text class="chip-text" fill="#1E3A8A" x="373" y="248" text-anchor="middle" font-family="Arial">Anomalies detected</text>
+<rect x="446" y="234" width="138" height="20" rx="10" fill="#C7D7FE"/><text class="chip-text" fill="#1E3A8A" x="515" y="248" text-anchor="middle" font-family="Arial">Smart questions surfaced</text>
+
+<line x1="340" y1="268" x2="340" y2="282" stroke="#C0B8D8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+<!-- ── STEP 2 — Ice Breaker ── -->
+<rect x="24" y="282" width="632" height="72" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+<circle cx="58" cy="318" r="16" fill="#7C3AED"/>
+<text class="num" x="58" y="323" text-anchor="middle" font-family="Arial">2</text>
+<text class="label-main" fill="#6D28D9" x="84" y="311" font-family="Arial">Ice Breaker</text>
+<text class="label-sub" fill="#8B5CF6" x="84" y="329" font-family="Arial">Team quiz</text>
+<line x1="186" y1="292" x2="186" y2="344" stroke="#7C3AED" stroke-width="0.5" stroke-opacity="0.25"/>
+<rect x="196" y="294" width="110" height="20" rx="10" fill="#EDE9FE"/><text class="chip-text" fill="#4C1D95" x="251" y="308" text-anchor="middle" font-family="Arial">SM creates room code</text>
+<rect x="314" y="294" width="118" height="20" rx="10" fill="#EDE9FE"/><text class="chip-text" fill="#4C1D95" x="373" y="308" text-anchor="middle" font-family="Arial">Team joins any device</text>
+<rect x="440" y="294" width="104" height="20" rx="10" fill="#EDE9FE"/><text class="chip-text" fill="#4C1D95" x="492" y="308" text-anchor="middle" font-family="Arial">Hero-themed trivia</text>
+<rect x="196" y="320" width="112" height="20" rx="10" fill="#DDD6FE"/><text class="chip-text" fill="#3B0764" x="252" y="334" text-anchor="middle" font-family="Arial">Live leaderboard</text>
+<rect x="316" y="320" width="100" height="20" rx="10" fill="#DDD6FE"/><text class="chip-text" fill="#3B0764" x="366" y="334" text-anchor="middle" font-family="Arial">Role-based scoring</text>
+<rect x="424" y="320" width="130" height="20" rx="10" fill="#DDD6FE"/><text class="chip-text" fill="#3B0764" x="489" y="334" text-anchor="middle" font-family="Arial">Cross-tab sync enabled</text>
+
+<line x1="340" y1="354" x2="340" y2="368" stroke="#C0B8D8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+<!-- ── STEP 3 — Commitments ── -->
+<rect x="24" y="368" width="632" height="72" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+<circle cx="58" cy="404" r="16" fill="#D97706"/>
+<text class="num" x="58" y="409" text-anchor="middle" font-family="Arial">3</text>
+<text class="label-main" fill="#92400E" x="84" y="397" font-family="Arial">Commitments</text>
+<text class="label-sub" fill="#B45309" x="84" y="415" font-family="Arial">Previous sprint review</text>
+<line x1="186" y1="378" x2="186" y2="430" stroke="#D97706" stroke-width="0.5" stroke-opacity="0.25"/>
+<rect x="196" y="380" width="140" height="20" rx="10" fill="#FEF3C7"/><text class="chip-text" fill="#78350F" x="266" y="394" text-anchor="middle" font-family="Arial">Previous sprint commitments</text>
+<rect x="344" y="380" width="84" height="20" rx="10" fill="#FEF3C7"/><text class="chip-text" fill="#78350F" x="386" y="394" text-anchor="middle" font-family="Arial">Mark done</text>
+<rect x="436" y="380" width="100" height="20" rx="10" fill="#FEF3C7"/><text class="chip-text" fill="#78350F" x="486" y="394" text-anchor="middle" font-family="Arial">Roll to next sprint</text>
+<rect x="196" y="406" width="68" height="20" rx="10" fill="#FDE68A"/><text class="chip-text" fill="#451A03" x="230" y="420" text-anchor="middle" font-family="Arial">Unroll</text>
+<rect x="272" y="406" width="172" height="20" rx="10" fill="#FDE68A"/><text class="chip-text" fill="#451A03" x="358" y="420" text-anchor="middle" font-family="Arial">Rolled items auto-create actions</text>
+<rect x="452" y="406" width="104" height="20" rx="10" fill="#FDE68A"/><text class="chip-text" fill="#451A03" x="504" y="420" text-anchor="middle" font-family="Arial">Status tracked live</text>
+
+<line x1="340" y1="440" x2="340" y2="454" stroke="#C0B8D8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+<!-- ── STEP 4 — Sprint Goals ── -->
+<rect x="24" y="454" width="632" height="56" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+<circle cx="58" cy="482" r="16" fill="#059669"/>
+<text class="num" x="58" y="487" text-anchor="middle" font-family="Arial">4</text>
+<text class="label-main" fill="#065F46" x="84" y="476" font-family="Arial">Sprint Goals</text>
+<text class="label-sub" fill="#047857" x="84" y="494" font-family="Arial">Live team poll</text>
+<line x1="186" y1="464" x2="186" y2="500" stroke="#059669" stroke-width="0.5" stroke-opacity="0.25"/>
+<rect x="196" y="464" width="112" height="20" rx="10" fill="#D1FAE5"/><text class="chip-text" fill="#064E3B" x="252" y="478" text-anchor="middle" font-family="Arial">Live vote opens</text>
+<rect x="316" y="464" width="106" height="20" rx="10" fill="#D1FAE5"/><text class="chip-text" fill="#064E3B" x="369" y="478" text-anchor="middle" font-family="Arial">One vote per person</text>
+<rect x="430" y="464" width="104" height="20" rx="10" fill="#D1FAE5"/><text class="chip-text" fill="#064E3B" x="482" y="478" text-anchor="middle" font-family="Arial">Vote change allowed</text>
+<rect x="196" y="490" width="108" height="20" rx="10" fill="#A7F3D0"/><text class="chip-text" fill="#064E3B" x="250" y="504" text-anchor="middle" font-family="Arial">SM sees turnout %</text>
+<rect x="312" y="490" width="122" height="20" rx="10" fill="#A7F3D0"/><text class="chip-text" fill="#064E3B" x="373" y="504" text-anchor="middle" font-family="Arial">Results visible to all</text>
+
+<line x1="340" y1="510" x2="340" y2="524" stroke="#C0B8D8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+<!-- ── STEP 5 — Retro Board ── -->
+<rect x="24" y="524" width="632" height="72" rx="10" fill="#FFF0F3" stroke="#E4003B" stroke-width="1.5"/>
+<circle cx="58" cy="560" r="16" fill="#E4003B"/>
+<text class="num" x="58" y="565" text-anchor="middle" font-family="Arial">5</text>
+<text class="label-main" fill="#9A0028" x="84" y="553" font-family="Arial">Retro Board</text>
+<text class="label-sub" fill="#C0002E" x="84" y="571" font-family="Arial">Team reflects together</text>
+<line x1="186" y1="534" x2="186" y2="586" stroke="#E4003B" stroke-width="0.5" stroke-opacity="0.25"/>
+<rect x="196" y="534" width="100" height="20" rx="10" fill="#FFE4EC"/><text class="chip-text" fill="#7F0020" x="246" y="548" text-anchor="middle" font-family="Arial">Mood check-in</text>
+<rect x="304" y="534" width="130" height="20" rx="10" fill="#FFE4EC"/><text class="chip-text" fill="#7F0020" x="369" y="548" text-anchor="middle" font-family="Arial">Health radar +/- scores</text>
+<rect x="442" y="534" width="140" height="20" rx="10" fill="#FFE4EC"/><text class="chip-text" fill="#7F0020" x="512" y="548" text-anchor="middle" font-family="Arial">Anonymous confessions</text>
+<rect x="196" y="560" width="82" height="20" rx="10" fill="#FECDD3"/><text class="chip-text" fill="#7F0020" x="237" y="574" text-anchor="middle" font-family="Arial">Went Well</text>
+<rect x="286" y="560" width="124" height="20" rx="10" fill="#FECDD3"/><text class="chip-text" fill="#7F0020" x="348" y="574" text-anchor="middle" font-family="Arial">Needs Improvement</text>
+<rect x="418" y="560" width="90" height="20" rx="10" fill="#FECDD3"/><text class="chip-text" fill="#7F0020" x="463" y="574" text-anchor="middle" font-family="Arial">Action Points</text>
+<rect x="516" y="560" width="82" height="20" rx="10" fill="#FECDD3"/><text class="chip-text" fill="#7F0020" x="557" y="574" text-anchor="middle" font-family="Arial">Team Wins</text>
+
+<line x1="340" y1="596" x2="340" y2="610" stroke="#C0B8D8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+<!-- ── STEP 6 — Actions ── -->
+<rect x="24" y="610" width="632" height="46" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+<circle cx="58" cy="633" r="16" fill="#0D9488"/>
+<text class="num" x="58" y="638" text-anchor="middle" font-family="Arial">6</text>
+<text class="label-main" fill="#0F766E" x="84" y="627" font-family="Arial">Actions</text>
+<text class="label-sub" fill="#0F766E" x="84" y="645" font-family="Arial">Assign &amp; track</text>
+<line x1="186" y1="620" x2="186" y2="646" stroke="#0D9488" stroke-width="0.5" stroke-opacity="0.25"/>
+<rect x="196" y="621" width="120" height="20" rx="10" fill="#CCFBF1"/><text class="chip-text" fill="#134E4A" x="256" y="635" text-anchor="middle" font-family="Arial">Add action points</text>
+<rect x="324" y="621" width="96" height="20" rx="10" fill="#CCFBF1"/><text class="chip-text" fill="#134E4A" x="372" y="635" text-anchor="middle" font-family="Arial">Assign owner</text>
+<rect x="428" y="621" width="118" height="20" rx="10" fill="#CCFBF1"/><text class="chip-text" fill="#134E4A" x="487" y="635" text-anchor="middle" font-family="Arial">Roll to next sprint</text>
+<rect x="554" y="621" width="68" height="20" rx="10" fill="#CCFBF1"/><text class="chip-text" fill="#134E4A" x="588" y="635" text-anchor="middle" font-family="Arial">Unroll</text>
+
+<line x1="340" y1="656" x2="340" y2="670" stroke="#C0B8D8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+<!-- ── STEP 7 — Recognition ── -->
+<rect x="24" y="670" width="632" height="46" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+<circle cx="58" cy="693" r="16" fill="#7C3AED"/>
+<text class="num" x="58" y="698" text-anchor="middle" font-family="Arial">7</text>
+<text class="label-main" fill="#6D28D9" x="84" y="687" font-family="Arial">Recognition</text>
+<text class="label-sub" fill="#8B5CF6" x="84" y="705" font-family="Arial">Celebrate the team</text>
+<line x1="186" y1="680" x2="186" y2="706" stroke="#7C3AED" stroke-width="0.5" stroke-opacity="0.25"/>
+<rect x="196" y="679" width="84" height="20" rx="10" fill="#EDE9FE"/><text class="chip-text" fill="#4C1D95" x="238" y="693" text-anchor="middle" font-family="Arial">Quick wins</text>
+<rect x="288" y="679" width="128" height="20" rx="10" fill="#EDE9FE"/><text class="chip-text" fill="#4C1D95" x="352" y="693" text-anchor="middle" font-family="Arial">Star of Sprint vote</text>
+<rect x="424" y="679" width="80" height="20" rx="10" fill="#EDE9FE"/><text class="chip-text" fill="#4C1D95" x="464" y="693" text-anchor="middle" font-family="Arial">Shoutouts</text>
+<rect x="196" y="705" width="178" height="20" rx="10" fill="#DDD6FE"/><text class="chip-text" fill="#3B0764" x="285" y="719" text-anchor="middle" font-family="Arial">SM clicks Complete Sprint Retro</text>
+<rect x="382" y="705" width="100" height="20" rx="10" fill="#DDD6FE"/><text class="chip-text" fill="#3B0764" x="432" y="719" text-anchor="middle" font-family="Arial">Confetti fires</text>
+
+</svg>
